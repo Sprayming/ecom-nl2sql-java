@@ -1,0 +1,64 @@
+{
+  "type": "object",
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["query", "clarify", "reject"]
+    },
+    "reason": { "type": "string" },
+    "missing_fields": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "plan": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "metric": {
+              "type": ["string", "null"],
+              "enum": ["gmv", "order_count", "avg_order_amount", "cancel_rate", "coupon_issued", "coupon_used", "redemption_rate", "active_drivers", null]
+            },
+            "start": { "type": ["string", "null"] },
+            "end": { "type": ["string", "null"] },
+            "dimensions": {
+              "type": "array",
+              "maxItems": 2,
+              "items": { "type": "string", "enum": ["none", "day", "month", "city", "coupon_type", "driver_level"] }
+            },
+            "city": { "type": ["string", "null"] },
+            "cities": {
+              "type": ["array", "null"],
+              "items": { "type": "string" }
+            },
+            "end_inclusive": { "type": "boolean" }
+          },
+          "required": ["metric", "start", "end", "dimensions", "city", "cities", "end_inclusive"],
+          "additionalProperties": false
+        },
+        { "type": "null" }
+      ]
+    },
+    "tables": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "message": { "type": "integer" },
+            "quote": { "type": "string" }
+          },
+          "required": ["message", "quote"],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "required": ["status", "reason", "missing_fields", "plan", "tables", "evidence"],
+  "additionalProperties": false
+}

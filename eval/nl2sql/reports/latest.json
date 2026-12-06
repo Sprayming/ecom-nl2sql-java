@@ -1,0 +1,123 @@
+{
+  "generated_at": "2026-12-03T00:44:13.680516+00:00",
+  "mode": "gold_only",
+  "dataset": {
+    "name": "ride_nl2sql",
+    "version": "v3",
+    "sha256": "2e339952939a5056a27d11d003870fc8a0eb7d94e0b6ad9a19c38b80b6955168",
+    "cases": 10
+  },
+  "model": null,
+  "config": {
+    "seed": 42,
+    "database": "ride_platform"
+  },
+  "metrics": {
+    "gold_pass_rate": 1.0,
+    "execution_accuracy": null,
+    "semantic_accuracy": null,
+    "semantic_coverage": null
+  },
+  "cases": [
+    {
+      "case_id": "gmv_2026_09",
+      "category": "single_metric",
+      "question": "2026 年 9 月成交额是多少",
+      "passed": true,
+      "pred_sql": null,
+      "actual": 16655291.839999987,
+      "expected": 16655291.84,
+      "error": null
+    },
+    {
+      "case_id": "orders_2026_09",
+      "category": "single_metric",
+      "question": "2026 年 9 月完单量是多少",
+      "passed": true,
+      "pred_sql": null,
+      "actual": 1239320.0,
+      "expected": 1239320,
+      "error": null
+    },
+    {
+      "case_id": "avg_price_2026_09",
+      "category": "ratio_metric",
+      "question": "2026 年 9 月客单价是多少",
+      "passed": true,
+      "pred_sql": null,
+      "actual": 13.44,
+      "expected": 13.44,
+      "error": null
+    },
+    {
+      "case_id": "cancel_rate_2026_09",
+      "category": "ratio_metric",
+      "question": "2026 年 9 月应答后取消率是多少",
+      "passed": true,
+      "pred_sql": null,
+      "actual": 0.125,
+      "expected": 0.125,
+      "error": null
+    },
+    {
+      "case_id": "gmv_2026_08",
+      "category": "single_metric",
+      "question": "2026 年 8 月成交额是多少",
+      "passed": true,
+      "pred_sql": null,
+      "actual": 18419659.610000007,
+      "expected": 18419659.61,
+      "error": null
+    },
+    {
+      "case_id": "gmv_2026_10",
+      "category": "single_metric",
+      "question": "2026 年 10 月成交额是多少",
+      "passed": true,
+      "pred_sql": null,
+      "actual": 5149240.100000001,
+      "expected": 5149240.1,
+      "error": null
+    },
+    {
+      "case_id": "cancel_rate_2026_10",
+      "category": "ratio_metric",
+      "question": "2026 年 10 月应答后取消率是多少",
+      "passed": true,
+      "pred_sql": null,
+      "actual": 0.137,
+      "expected": 0.137,
+      "error": null
+    },
+    {
+      "case_id": "coupon_buyers_2026_09",
+      "category": "coupon_metric",
+      "question": "2026 年 9 月购卡人数是多少",
+      "passed": true,
+      "pred_sql": null,
+      "actual": 45479.0,
+      "expected": 45479,
+      "error": null
+    },
+    {
+      "case_id": "coupon_redeem_rate_2026_09",
+      "category": "coupon_metric",
+      "question": "2026 年 9 月卡券核销率是多少",
+      "passed": true,
+      "pred_sql": null,
+      "actual": 1.1199,
+      "expected": 1.1199,
+      "error": null
+    },
+    {
+      "case_id": "active_coupon_drivers_2026_09",
+      "category": "driver_metric",
+      "question": "2026 年 9 月有多少购卡司机",
+      "passed": true,
+      "pred_sql": null,
+      "actual": 4426.0,
+      "expected": 4426,
+      "error": null
+    }
+  ]
+}

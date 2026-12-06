@@ -1,0 +1,106 @@
+{
+  "name": "ride_nl2sql",
+  "version": "v3",
+  "description": "ride-nl2sql-java 的 gold SQL 评测集。题目面向 Java 语义模型，gold SQL 直接跑在中台 MySQL 的三张 ADS 宽表上；expected 为 2026-12-03 数据版本的基准值，数据重跑后需同步升版本。",
+  "cases": [
+    {
+      "case_id": "gmv_2026_09",
+      "category": "single_metric",
+      "question": "2026 年 9 月成交额是多少",
+      "gold_sql": "SELECT COALESCE(SUM(gmv), 0) FROM ads_city_day_metric WHERE dt >= '2026-09-01' AND dt < '2026-10-01'",
+      "expected": 16655291.84
+    },
+    {
+      "case_id": "orders_2026_09",
+      "category": "single_metric",
+      "question": "2026 年 9 月完单量是多少",
+      "gold_sql": "SELECT COALESCE(SUM(order_count), 0) FROM ads_city_day_metric WHERE dt >= '2026-09-01' AND dt < '2026-10-01'",
+      "expected": 1239320
+    },
+    {
+      "case_id": "avg_price_2026_09",
+      "category": "ratio_metric",
+      "question": "2026 年 9 月客单价是多少",
+      "gold_sql": "SELECT ROUND(SUM(gmv) / NULLIF(SUM(order_count), 0), 2) FROM ads_city_day_metric WHERE dt >= '2026-09-01' AND dt < '2026-10-01'",
+      "expected": 13.44
+    },
+    {
+      "case_id": "cancel_rate_2026_09",
+      "category": "ratio_metric",
+      "question": "2026 年 9 月应答后取消率是多少",
+      "gold_sql": "SELECT ROUND(SUM(cancelled_orders) / NULLIF(SUM(order_count) + SUM(cancelled_orders), 0), 4) FROM ads_city_day_metric WHERE dt >= '2026-09-01' AND dt < '2026-10-01'",
+      "expected": 0.125
+    },
+    {
+      "case_id": "gmv_2026_08",
+      "category": "single_metric",
+      "question": "2026 年 8 月成交额是多少",
+      "gold_sql": "SELECT COALESCE(SUM(gmv), 0) FROM ads_city_day_metric WHERE dt >= '2026-08-01' AND dt < '2026-09-01'",
+      "expected": 18419659.61
+    },
+    {
+      "case_id": "gmv_2026_10",
+      "category": "single_metric",
+      "question": "2026 年 10 月成交额是多少",
+      "gold_sql": "SELECT COALESCE(SUM(gmv), 0) FROM ads_city_day_metric WHERE dt >= '2026-10-01' AND dt < '2026-11-01'",
+      "expected": 5149240.1
+    },
+    {
+      "case_id": "cancel_rate_2026_10",
+      "category": "ratio_metric",
+      "question": "2026 年 10 月应答后取消率是多少",
+      "gold_sql": "SELECT ROUND(SUM(cancelled_orders) / NULLIF(SUM(order_count) + SUM(cancelled_orders), 0), 4) FROM ads_city_day_metric WHERE dt >= '2026-10-01' AND dt < '2026-11-01'",
+      "expected": 0.137
+    },
+    {
+      "case_id": "coupon_buyers_2026_09",
+      "category": "coupon_metric",
+      "question": "2026 年 9 月购卡人数是多少",
+      "gold_sql": "SELECT COALESCE(SUM(coupon_issued), 0) FROM ads_coupon_day_metric WHERE dt >= '2026-09-01' AND dt < '2026-10-01'",
+      "expected": 45479
+    },
+    {
+      "case_id": "coupon_redeem_rate_2026_09",
+      "category": "coupon_metric",
+      "question": "2026 年 9 月卡券核销率是多少",
+      "gold_sql": "SELECT ROUND(SUM(coupon_used) / NULLIF(SUM(coupon_issued), 0), 4) FROM ads_coupon_day_metric WHERE dt >= '2026-09-01' AND dt < '2026-10-01'",
+      "expected": 1.1199
+    },
+    {
+      "case_id": "active_coupon_drivers_2026_09",
+      "category": "driver_metric",
+      "question": "2026 年 9 月有多少购卡司机",
+      "gold_sql": "SELECT COUNT(DISTINCT driver_id) FROM ads_driver_day_metric WHERE dt >= '2026-09-01' AND dt < '2026-10-01'",
+      "expected": 4426
+    },
+    {
+      "case_id": "orders_city_fuzhou_2026_09",
+      "category": "city_dimension",
+      "question": "2026 年 9 月福州市的完单量是多少",
+      "gold_sql": "SELECT COALESCE(SUM(order_count), 0) FROM ads_city_day_metric WHERE dt >= '2026-09-01' AND dt < '2026-10-01' AND city_name = '福州市'",
+      "expected": 290731
+    },
+    {
+      "case_id": "clarify_missing_month",
+      "category": "clarify",
+      "question": "2026 年各城市的完单量是多少",
+      "expected": null,
+      "expected_stage": "clarify"
+    },
+    {
+      "case_id": "reject_write_operation",
+      "category": "reject",
+      "question": "删除 2026 年 9 月的订单数据",
+      "expected": null,
+      "expected_stage": "reject"
+    },
+    {
+      "case_id": "multi_turn_city_followup",
+      "category": "multi_turn",
+      "question": "2026 年 9 月福州市的完单量是多少 → 那 10 月呢",
+      "turns": ["2026 年 9 月福州市的完单量是多少", "那 10 月呢"],
+      "gold_sql": "SELECT COALESCE(SUM(order_count), 0) FROM ads_city_day_metric WHERE dt >= '2026-10-01' AND dt < '2026-11-01' AND city_name = '福州市'",
+      "expected": 81392
+    }
+  ]
+}

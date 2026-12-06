@@ -1,0 +1,1527 @@
+{
+  "generated_at": "2026-12-05T08:57:13.747463+00:00",
+  "mode": "end_to_end",
+  "dataset": {
+    "name": "ride_nl2sql",
+    "version": "v3",
+    "sha256": "42f6002f665c1be1f0f5e5a70d992ffe506b2580d38e6f8a429ad2d559d1202a",
+    "cases": 14
+  },
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "config": {
+    "base_url": "http://127.0.0.1:8080",
+    "timeout_seconds": 120.0,
+    "gold_check": true,
+    "limit": 0
+  },
+  "metrics": {
+    "gold_pass_rate": 1.0,
+    "execution_accuracy": 1.0,
+    "semantic_accuracy": 1.1666666666666667,
+    "semantic_coverage": 1.0,
+    "node_trace_cases": 14,
+    "total_tokens": 91403,
+    "avg_tokens": 6528.8
+  },
+  "cases": [
+    {
+      "case_id": "gmv_2026_09",
+      "category": "single_metric",
+      "question": "2026 年 9 月成交额是多少",
+      "passed": true,
+      "stage": "done",
+      "expected_stage": null,
+      "reason": "用户明确询问2026年9月成交额，成交额口径为已完成订单司机侧金额合计、按订单时间归属，取消与退款不计入；时间范围为2026-09-01至2026-09-30（含末日），不分组、无城市筛选。",
+      "steps": [
+        "confirm",
+        "done"
+      ],
+      "session_id": "27e3211b-9ec6-4e88-a595-fcf8b385383a",
+      "node_trace": [
+        {
+          "ts": "2026-12-05T08:56:09.216863Z",
+          "session_id": "27e3211b-9ec6-4e88-a595-fcf8b385383a",
+          "node": "planner",
+          "status": "ok",
+          "duration_ms": 3739.14,
+          "stage": "checking",
+          "prompt_tokens": 5907,
+          "total_tokens": 6094,
+          "completion_tokens": 187
+        },
+        {
+          "ts": "2026-12-05T08:56:09.227351Z",
+          "session_id": "27e3211b-9ec6-4e88-a595-fcf8b385383a",
+          "node": "plan_validation",
+          "status": "ok",
+          "duration_ms": 2.2,
+          "stage": "confirm"
+        },
+        {
+          "ts": "2026-12-05T08:56:09.230945Z",
+          "session_id": "27e3211b-9ec6-4e88-a595-fcf8b385383a",
+          "node": "human_feedback",
+          "status": "waiting",
+          "duration_ms": 0.02,
+          "stage": "confirm"
+        },
+        {
+          "ts": "2026-12-05T08:56:09.251797Z",
+          "session_id": "27e3211b-9ec6-4e88-a595-fcf8b385383a",
+          "node": "human_feedback",
+          "status": "ok",
+          "duration_ms": 0.09,
+          "stage": "executing"
+        },
+        {
+          "ts": "2026-12-05T08:56:09.317615Z",
+          "session_id": "27e3211b-9ec6-4e88-a595-fcf8b385383a",
+          "node": "sql_execute",
+          "status": "ok",
+          "duration_ms": 63.1,
+          "stage": "done"
+        }
+      ],
+      "node_summary": [
+        {
+          "node": "planner",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 3739.14,
+          "status": "ok"
+        },
+        {
+          "node": "plan_validation",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 2.2,
+          "status": "ok"
+        },
+        {
+          "node": "human_feedback",
+          "runs": 2,
+          "failures": 0,
+          "waiting": 1,
+          "duration_ms": 0.11,
+          "status": "waiting"
+        },
+        {
+          "node": "sql_execute",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 63.1,
+          "status": "ok"
+        }
+      ],
+      "tokens_used": 6094,
+      "prompt_tokens": 5907,
+      "completion_tokens": 187,
+      "plan": {
+        "metric": "gmv",
+        "start": "2026-09-01",
+        "end": "2026-10-01",
+        "dimensions": [],
+        "city": null,
+        "cities": null,
+        "end_inclusive": false
+      },
+      "actual": 16655291.84,
+      "expected": 16655291.84,
+      "latency_ms": 3897.9,
+      "error": null
+    },
+    {
+      "case_id": "orders_2026_09",
+      "category": "single_metric",
+      "question": "2026 年 9 月完单量是多少",
+      "passed": true,
+      "stage": "done",
+      "expected_stage": null,
+      "reason": "用户明确询问2026年9月的完单量，即已完成订单数（order_count），时间范围为2026-09-01至2026-09-30，不分组、无城市筛选。",
+      "steps": [
+        "confirm",
+        "done"
+      ],
+      "session_id": "b3fac37d-43a4-4ea1-b57e-56157c1a4c17",
+      "node_trace": [
+        {
+          "ts": "2026-12-05T08:56:14.284744Z",
+          "session_id": "b3fac37d-43a4-4ea1-b57e-56157c1a4c17",
+          "node": "planner",
+          "status": "ok",
+          "duration_ms": 4956.59,
+          "stage": "checking",
+          "prompt_tokens": 5909,
+          "total_tokens": 6081,
+          "completion_tokens": 172
+        },
+        {
+          "ts": "2026-12-05T08:56:14.288779Z",
+          "session_id": "b3fac37d-43a4-4ea1-b57e-56157c1a4c17",
+          "node": "plan_validation",
+          "status": "ok",
+          "duration_ms": 0.46,
+          "stage": "confirm"
+        },
+        {
+          "ts": "2026-12-05T08:56:14.291271Z",
+          "session_id": "b3fac37d-43a4-4ea1-b57e-56157c1a4c17",
+          "node": "human_feedback",
+          "status": "waiting",
+          "duration_ms": 0.01,
+          "stage": "confirm"
+        },
+        {
+          "ts": "2026-12-05T08:56:14.305847Z",
+          "session_id": "b3fac37d-43a4-4ea1-b57e-56157c1a4c17",
+          "node": "human_feedback",
+          "status": "ok",
+          "duration_ms": 0.38,
+          "stage": "executing"
+        },
+        {
+          "ts": "2026-12-05T08:56:14.310734Z",
+          "session_id": "b3fac37d-43a4-4ea1-b57e-56157c1a4c17",
+          "node": "sql_execute",
+          "status": "ok",
+          "duration_ms": 2.11,
+          "stage": "done"
+        }
+      ],
+      "node_summary": [
+        {
+          "node": "planner",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 4956.59,
+          "status": "ok"
+        },
+        {
+          "node": "plan_validation",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 0.46,
+          "status": "ok"
+        },
+        {
+          "node": "human_feedback",
+          "runs": 2,
+          "failures": 0,
+          "waiting": 1,
+          "duration_ms": 0.39,
+          "status": "waiting"
+        },
+        {
+          "node": "sql_execute",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 2.11,
+          "status": "ok"
+        }
+      ],
+      "tokens_used": 6081,
+      "prompt_tokens": 5909,
+      "completion_tokens": 172,
+      "plan": {
+        "metric": "order_count",
+        "start": "2026-09-01",
+        "end": "2026-10-01",
+        "dimensions": [],
+        "city": null,
+        "cities": null,
+        "end_inclusive": false
+      },
+      "actual": 1239320.0,
+      "expected": 1239320,
+      "latency_ms": 4992.7,
+      "error": null
+    },
+    {
+      "case_id": "avg_price_2026_09",
+      "category": "ratio_metric",
+      "question": "2026 年 9 月客单价是多少",
+      "passed": true,
+      "stage": "done",
+      "expected_stage": null,
+      "reason": "用户明确询问2026年9月客单价，客单价口径为成交额除以完成单数，按订单日期归属；整月范围为2026-09-01至2026-09-30，不分组、无城市筛选。",
+      "steps": [
+        "confirm",
+        "done"
+      ],
+      "session_id": "caca4c0a-db20-47f7-bad9-bf0c55ea4694",
+      "node_trace": [
+        {
+          "ts": "2026-12-05T08:56:17.965038Z",
+          "session_id": "caca4c0a-db20-47f7-bad9-bf0c55ea4694",
+          "node": "planner",
+          "status": "ok",
+          "duration_ms": 3644.52,
+          "stage": "checking",
+          "prompt_tokens": 5907,
+          "total_tokens": 6087,
+          "completion_tokens": 180
+        },
+        {
+          "ts": "2026-12-05T08:56:17.968172Z",
+          "session_id": "caca4c0a-db20-47f7-bad9-bf0c55ea4694",
+          "node": "plan_validation",
+          "status": "ok",
+          "duration_ms": 0.36,
+          "stage": "confirm"
+        },
+        {
+          "ts": "2026-12-05T08:56:17.970469Z",
+          "session_id": "caca4c0a-db20-47f7-bad9-bf0c55ea4694",
+          "node": "human_feedback",
+          "status": "waiting",
+          "duration_ms": 0.02,
+          "stage": "confirm"
+        },
+        {
+          "ts": "2026-12-05T08:56:17.984097Z",
+          "session_id": "caca4c0a-db20-47f7-bad9-bf0c55ea4694",
+          "node": "human_feedback",
+          "status": "ok",
+          "duration_ms": 0.06,
+          "stage": "executing"
+        },
+        {
+          "ts": "2026-12-05T08:56:17.988965Z",
+          "session_id": "caca4c0a-db20-47f7-bad9-bf0c55ea4694",
+          "node": "sql_execute",
+          "status": "ok",
+          "duration_ms": 2.61,
+          "stage": "done"
+        }
+      ],
+      "node_summary": [
+        {
+          "node": "planner",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 3644.52,
+          "status": "ok"
+        },
+        {
+          "node": "plan_validation",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 0.36,
+          "status": "ok"
+        },
+        {
+          "node": "human_feedback",
+          "runs": 2,
+          "failures": 0,
+          "waiting": 1,
+          "duration_ms": 0.08,
+          "status": "waiting"
+        },
+        {
+          "node": "sql_execute",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 2.61,
+          "status": "ok"
+        }
+      ],
+      "tokens_used": 6087,
+      "prompt_tokens": 5907,
+      "completion_tokens": 180,
+      "plan": {
+        "metric": "avg_order_amount",
+        "start": "2026-09-01",
+        "end": "2026-10-01",
+        "dimensions": [],
+        "city": null,
+        "cities": null,
+        "end_inclusive": false
+      },
+      "actual": 13.44,
+      "expected": 13.44,
+      "latency_ms": 3677.1,
+      "error": null
+    },
+    {
+      "case_id": "cancel_rate_2026_09",
+      "category": "ratio_metric",
+      "question": "2026 年 9 月应答后取消率是多少",
+      "passed": true,
+      "stage": "done",
+      "expected_stage": null,
+      "reason": "用户明确询问2026年9月的应答后取消率，口径为cancel_rate（应答后司机取消+乘客取消 / (完单量+应答后取消量)），时间范围为2026-09-01至2026-09-30（含末日），不分组、无城市筛选。",
+      "steps": [
+        "confirm",
+        "done"
+      ],
+      "session_id": "d134a308-0426-467f-944f-8fd7befb1316",
+      "node_trace": [
+        {
+          "ts": "2026-12-05T08:56:21.439742Z",
+          "session_id": "d134a308-0426-467f-944f-8fd7befb1316",
+          "node": "planner",
+          "status": "ok",
+          "duration_ms": 3440.31,
+          "stage": "checking",
+          "prompt_tokens": 5911,
+          "total_tokens": 6104,
+          "completion_tokens": 193
+        },
+        {
+          "ts": "2026-12-05T08:56:21.442575Z",
+          "session_id": "d134a308-0426-467f-944f-8fd7befb1316",
+          "node": "plan_validation",
+          "status": "ok",
+          "duration_ms": 0.33,
+          "stage": "confirm"
+        },
+        {
+          "ts": "2026-12-05T08:56:21.444744Z",
+          "session_id": "d134a308-0426-467f-944f-8fd7befb1316",
+          "node": "human_feedback",
+          "status": "waiting",
+          "duration_ms": 0.01,
+          "stage": "confirm"
+        },
+        {
+          "ts": "2026-12-05T08:56:21.456639Z",
+          "session_id": "d134a308-0426-467f-944f-8fd7befb1316",
+          "node": "human_feedback",
+          "status": "ok",
+          "duration_ms": 0.03,
+          "stage": "executing"
+        },
+        {
+          "ts": "2026-12-05T08:56:21.461046Z",
+          "session_id": "d134a308-0426-467f-944f-8fd7befb1316",
+          "node": "sql_execute",
+          "status": "ok",
+          "duration_ms": 2.36,
+          "stage": "done"
+        }
+      ],
+      "node_summary": [
+        {
+          "node": "planner",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 3440.31,
+          "status": "ok"
+        },
+        {
+          "node": "plan_validation",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 0.33,
+          "status": "ok"
+        },
+        {
+          "node": "human_feedback",
+          "runs": 2,
+          "failures": 0,
+          "waiting": 1,
+          "duration_ms": 0.04,
+          "status": "waiting"
+        },
+        {
+          "node": "sql_execute",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 2.36,
+          "status": "ok"
+        }
+      ],
+      "tokens_used": 6104,
+      "prompt_tokens": 5911,
+      "completion_tokens": 193,
+      "plan": {
+        "metric": "cancel_rate",
+        "start": "2026-09-01",
+        "end": "2026-10-01",
+        "dimensions": [],
+        "city": null,
+        "cities": null,
+        "end_inclusive": false
+      },
+      "actual": 0.125,
+      "expected": 0.125,
+      "latency_ms": 3471.6,
+      "error": null
+    },
+    {
+      "case_id": "gmv_2026_08",
+      "category": "single_metric",
+      "question": "2026 年 8 月成交额是多少",
+      "passed": true,
+      "stage": "done",
+      "expected_stage": null,
+      "reason": "用户明确询问“成交额”，对应指标gmv（已完成订单司机侧金额，取消与退款不计入）；“2026年8月”为完整自然月范围2026-08-01至2026-08-31（含末日）；未指定分组与城市，按整体不分组统计。",
+      "steps": [
+        "confirm",
+        "done"
+      ],
+      "session_id": "24a31291-f6d7-4b66-b314-21cba451f11c",
+      "node_trace": [
+        {
+          "ts": "2026-12-05T08:56:25.620628Z",
+          "session_id": "24a31291-f6d7-4b66-b314-21cba451f11c",
+          "node": "planner",
+          "status": "ok",
+          "duration_ms": 4151.95,
+          "stage": "checking",
+          "prompt_tokens": 5907,
+          "total_tokens": 6100,
+          "completion_tokens": 193
+        },
+        {
+          "ts": "2026-12-05T08:56:25.623392Z",
+          "session_id": "24a31291-f6d7-4b66-b314-21cba451f11c",
+          "node": "plan_validation",
+          "status": "ok",
+          "duration_ms": 0.34,
+          "stage": "confirm"
+        },
+        {
+          "ts": "2026-12-05T08:56:25.625540Z",
+          "session_id": "24a31291-f6d7-4b66-b314-21cba451f11c",
+          "node": "human_feedback",
+          "status": "waiting",
+          "duration_ms": 0.01,
+          "stage": "confirm"
+        },
+        {
+          "ts": "2026-12-05T08:56:25.636400Z",
+          "session_id": "24a31291-f6d7-4b66-b314-21cba451f11c",
+          "node": "human_feedback",
+          "status": "ok",
+          "duration_ms": 0.04,
+          "stage": "executing"
+        },
+        {
+          "ts": "2026-12-05T08:56:25.639919Z",
+          "session_id": "24a31291-f6d7-4b66-b314-21cba451f11c",
+          "node": "sql_execute",
+          "status": "ok",
+          "duration_ms": 1.65,
+          "stage": "done"
+        }
+      ],
+      "node_summary": [
+        {
+          "node": "planner",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 4151.95,
+          "status": "ok"
+        },
+        {
+          "node": "plan_validation",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 0.34,
+          "status": "ok"
+        },
+        {
+          "node": "human_feedback",
+          "runs": 2,
+          "failures": 0,
+          "waiting": 1,
+          "duration_ms": 0.05,
+          "status": "waiting"
+        },
+        {
+          "node": "sql_execute",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 1.65,
+          "status": "ok"
+        }
+      ],
+      "tokens_used": 6100,
+      "prompt_tokens": 5907,
+      "completion_tokens": 193,
+      "plan": {
+        "metric": "gmv",
+        "start": "2026-08-01",
+        "end": "2026-09-01",
+        "dimensions": [],
+        "city": null,
+        "cities": null,
+        "end_inclusive": false
+      },
+      "actual": 18419659.61,
+      "expected": 18419659.61,
+      "latency_ms": 4178.8,
+      "error": null
+    },
+    {
+      "case_id": "gmv_2026_10",
+      "category": "single_metric",
+      "question": "2026 年 10 月成交额是多少",
+      "passed": true,
+      "stage": "done",
+      "expected_stage": null,
+      "reason": "用户明确询问2026年10月的成交额，成交额口径为已完成订单司机侧金额合计、按订单时间归属，取消与退款不计入；时间范围为2026-10-01至2026-10-31（含末日），不分组、无城市筛选。",
+      "steps": [
+        "confirm",
+        "done"
+      ],
+      "session_id": "b795009e-0fd4-43ed-8de8-6f1d901c8533",
+      "node_trace": [
+        {
+          "ts": "2026-12-05T08:56:29.904896Z",
+          "session_id": "b795009e-0fd4-43ed-8de8-6f1d901c8533",
+          "node": "planner",
+          "status": "ok",
+          "duration_ms": 4257.83,
+          "stage": "checking",
+          "prompt_tokens": 5907,
+          "total_tokens": 6094,
+          "completion_tokens": 187
+        },
+        {
+          "ts": "2026-12-05T08:56:29.909238Z",
+          "session_id": "b795009e-0fd4-43ed-8de8-6f1d901c8533",
+          "node": "plan_validation",
+          "status": "ok",
+          "duration_ms": 0.51,
+          "stage": "confirm"
+        },
+        {
+          "ts": "2026-12-05T08:56:29.911864Z",
+          "session_id": "b795009e-0fd4-43ed-8de8-6f1d901c8533",
+          "node": "human_feedback",
+          "status": "waiting",
+          "duration_ms": 0.02,
+          "stage": "confirm"
+        },
+        {
+          "ts": "2026-12-05T08:56:29.925061Z",
+          "session_id": "b795009e-0fd4-43ed-8de8-6f1d901c8533",
+          "node": "human_feedback",
+          "status": "ok",
+          "duration_ms": 0.04,
+          "stage": "executing"
+        },
+        {
+          "ts": "2026-12-05T08:56:29.928702Z",
+          "session_id": "b795009e-0fd4-43ed-8de8-6f1d901c8533",
+          "node": "sql_execute",
+          "status": "ok",
+          "duration_ms": 1.71,
+          "stage": "done"
+        }
+      ],
+      "node_summary": [
+        {
+          "node": "planner",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 4257.83,
+          "status": "ok"
+        },
+        {
+          "node": "plan_validation",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 0.51,
+          "status": "ok"
+        },
+        {
+          "node": "human_feedback",
+          "runs": 2,
+          "failures": 0,
+          "waiting": 1,
+          "duration_ms": 0.06,
+          "status": "waiting"
+        },
+        {
+          "node": "sql_execute",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 1.71,
+          "status": "ok"
+        }
+      ],
+      "tokens_used": 6094,
+      "prompt_tokens": 5907,
+      "completion_tokens": 187,
+      "plan": {
+        "metric": "gmv",
+        "start": "2026-10-01",
+        "end": "2026-11-01",
+        "dimensions": [],
+        "city": null,
+        "cities": null,
+        "end_inclusive": false
+      },
+      "actual": 5149240.1,
+      "expected": 5149240.1,
+      "latency_ms": 4289.1,
+      "error": null
+    },
+    {
+      "case_id": "cancel_rate_2026_10",
+      "category": "ratio_metric",
+      "question": "2026 年 10 月应答后取消率是多少",
+      "passed": true,
+      "stage": "done",
+      "expected_stage": null,
+      "reason": "用户明确询问应答后取消率，对应目录指标cancel_rate（应答后取消量/（完单量+应答后取消量））；日期为2026年10月，业务今天为2026-10-08，因此区间取2026-10-01至2026-10-08（含末日）；未指定分组与城市，按整体不分组、无城市筛选。",
+      "steps": [
+        "confirm",
+        "done"
+      ],
+      "session_id": "8ee5b56b-79b0-4b59-8069-c94653686881",
+      "node_trace": [
+        {
+          "ts": "2026-12-05T08:56:35.152830Z",
+          "session_id": "8ee5b56b-79b0-4b59-8069-c94653686881",
+          "node": "planner",
+          "status": "ok",
+          "duration_ms": 5216.05,
+          "stage": "checking",
+          "prompt_tokens": 5911,
+          "total_tokens": 6124,
+          "completion_tokens": 213
+        },
+        {
+          "ts": "2026-12-05T08:56:35.155610Z",
+          "session_id": "8ee5b56b-79b0-4b59-8069-c94653686881",
+          "node": "plan_validation",
+          "status": "ok",
+          "duration_ms": 0.33,
+          "stage": "confirm"
+        },
+        {
+          "ts": "2026-12-05T08:56:35.157588Z",
+          "session_id": "8ee5b56b-79b0-4b59-8069-c94653686881",
+          "node": "human_feedback",
+          "status": "waiting",
+          "duration_ms": 0.01,
+          "stage": "confirm"
+        },
+        {
+          "ts": "2026-12-05T08:56:35.168376Z",
+          "session_id": "8ee5b56b-79b0-4b59-8069-c94653686881",
+          "node": "human_feedback",
+          "status": "ok",
+          "duration_ms": 0.03,
+          "stage": "executing"
+        },
+        {
+          "ts": "2026-12-05T08:56:35.171902Z",
+          "session_id": "8ee5b56b-79b0-4b59-8069-c94653686881",
+          "node": "sql_execute",
+          "status": "ok",
+          "duration_ms": 1.81,
+          "stage": "done"
+        }
+      ],
+      "node_summary": [
+        {
+          "node": "planner",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 5216.05,
+          "status": "ok"
+        },
+        {
+          "node": "plan_validation",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 0.33,
+          "status": "ok"
+        },
+        {
+          "node": "human_feedback",
+          "runs": 2,
+          "failures": 0,
+          "waiting": 1,
+          "duration_ms": 0.04,
+          "status": "waiting"
+        },
+        {
+          "node": "sql_execute",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 1.81,
+          "status": "ok"
+        }
+      ],
+      "tokens_used": 6124,
+      "prompt_tokens": 5911,
+      "completion_tokens": 213,
+      "plan": {
+        "metric": "cancel_rate",
+        "start": "2026-10-01",
+        "end": "2026-10-09",
+        "dimensions": [],
+        "city": null,
+        "cities": null,
+        "end_inclusive": false
+      },
+      "actual": 0.137,
+      "expected": 0.137,
+      "latency_ms": 5243.1,
+      "error": null
+    },
+    {
+      "case_id": "coupon_buyers_2026_09",
+      "category": "coupon_metric",
+      "question": "2026 年 9 月购卡人数是多少",
+      "passed": true,
+      "stage": "done",
+      "expected_stage": null,
+      "reason": "用户询问2026年9月的购卡人数，对应目录指标coupon_issued（区间内购买卡券的人数），时间范围为2026-09-01至2026-09-30（含末日），不分组、无城市筛选。",
+      "steps": [
+        "confirm",
+        "done"
+      ],
+      "session_id": "7e6c1e4b-4593-48d2-9856-d3f317f8149b",
+      "node_trace": [
+        {
+          "ts": "2026-12-05T08:56:37.982009Z",
+          "session_id": "7e6c1e4b-4593-48d2-9856-d3f317f8149b",
+          "node": "planner",
+          "status": "ok",
+          "duration_ms": 2802.45,
+          "stage": "checking",
+          "prompt_tokens": 5909,
+          "total_tokens": 6093,
+          "completion_tokens": 184
+        },
+        {
+          "ts": "2026-12-05T08:56:37.984380Z",
+          "session_id": "7e6c1e4b-4593-48d2-9856-d3f317f8149b",
+          "node": "plan_validation",
+          "status": "ok",
+          "duration_ms": 0.23,
+          "stage": "confirm"
+        },
+        {
+          "ts": "2026-12-05T08:56:37.985849Z",
+          "session_id": "7e6c1e4b-4593-48d2-9856-d3f317f8149b",
+          "node": "human_feedback",
+          "status": "waiting",
+          "duration_ms": 0.01,
+          "stage": "confirm"
+        },
+        {
+          "ts": "2026-12-05T08:56:37.995326Z",
+          "session_id": "7e6c1e4b-4593-48d2-9856-d3f317f8149b",
+          "node": "human_feedback",
+          "status": "ok",
+          "duration_ms": 0.03,
+          "stage": "executing"
+        },
+        {
+          "ts": "2026-12-05T08:56:37.998657Z",
+          "session_id": "7e6c1e4b-4593-48d2-9856-d3f317f8149b",
+          "node": "sql_execute",
+          "status": "ok",
+          "duration_ms": 1.94,
+          "stage": "done"
+        }
+      ],
+      "node_summary": [
+        {
+          "node": "planner",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 2802.45,
+          "status": "ok"
+        },
+        {
+          "node": "plan_validation",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 0.23,
+          "status": "ok"
+        },
+        {
+          "node": "human_feedback",
+          "runs": 2,
+          "failures": 0,
+          "waiting": 1,
+          "duration_ms": 0.04,
+          "status": "waiting"
+        },
+        {
+          "node": "sql_execute",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 1.94,
+          "status": "ok"
+        }
+      ],
+      "tokens_used": 6093,
+      "prompt_tokens": 5909,
+      "completion_tokens": 184,
+      "plan": {
+        "metric": "coupon_issued",
+        "start": "2026-09-01",
+        "end": "2026-10-01",
+        "dimensions": [],
+        "city": null,
+        "cities": null,
+        "end_inclusive": false
+      },
+      "actual": 45479.0,
+      "expected": 45479,
+      "latency_ms": 2826.2,
+      "error": null
+    },
+    {
+      "case_id": "coupon_redeem_rate_2026_09",
+      "category": "coupon_metric",
+      "question": "2026 年 9 月卡券核销率是多少",
+      "passed": true,
+      "stage": "done",
+      "expected_stage": null,
+      "reason": "用户明确询问2026年9月的卡券核销率，核销率口径为核销人数/购卡人数（购卡口径），时间范围为2026-09-01至2026-09-30，不分组、无城市筛选。",
+      "steps": [
+        "confirm",
+        "done"
+      ],
+      "session_id": "8c37ce43-64b8-4dab-926a-4831580f0edd",
+      "node_trace": [
+        {
+          "ts": "2026-12-05T08:56:41.309903Z",
+          "session_id": "8c37ce43-64b8-4dab-926a-4831580f0edd",
+          "node": "planner",
+          "status": "ok",
+          "duration_ms": 3300.7,
+          "stage": "checking",
+          "prompt_tokens": 5913,
+          "total_tokens": 6098,
+          "completion_tokens": 185
+        },
+        {
+          "ts": "2026-12-05T08:56:41.313313Z",
+          "session_id": "8c37ce43-64b8-4dab-926a-4831580f0edd",
+          "node": "plan_validation",
+          "status": "ok",
+          "duration_ms": 0.39,
+          "stage": "confirm"
+        },
+        {
+          "ts": "2026-12-05T08:56:41.315514Z",
+          "session_id": "8c37ce43-64b8-4dab-926a-4831580f0edd",
+          "node": "human_feedback",
+          "status": "waiting",
+          "duration_ms": 0.02,
+          "stage": "confirm"
+        },
+        {
+          "ts": "2026-12-05T08:56:41.331604Z",
+          "session_id": "8c37ce43-64b8-4dab-926a-4831580f0edd",
+          "node": "human_feedback",
+          "status": "ok",
+          "duration_ms": 0.04,
+          "stage": "executing"
+        },
+        {
+          "ts": "2026-12-05T08:56:41.338020Z",
+          "session_id": "8c37ce43-64b8-4dab-926a-4831580f0edd",
+          "node": "sql_execute",
+          "status": "ok",
+          "duration_ms": 4.2,
+          "stage": "done"
+        }
+      ],
+      "node_summary": [
+        {
+          "node": "planner",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 3300.7,
+          "status": "ok"
+        },
+        {
+          "node": "plan_validation",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 0.39,
+          "status": "ok"
+        },
+        {
+          "node": "human_feedback",
+          "runs": 2,
+          "failures": 0,
+          "waiting": 1,
+          "duration_ms": 0.06,
+          "status": "waiting"
+        },
+        {
+          "node": "sql_execute",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 4.2,
+          "status": "ok"
+        }
+      ],
+      "tokens_used": 6098,
+      "prompt_tokens": 5913,
+      "completion_tokens": 185,
+      "plan": {
+        "metric": "redemption_rate",
+        "start": "2026-09-01",
+        "end": "2026-10-01",
+        "dimensions": [],
+        "city": null,
+        "cities": null,
+        "end_inclusive": false
+      },
+      "actual": 1.1199,
+      "expected": 1.1199,
+      "latency_ms": 3341.0,
+      "error": null
+    },
+    {
+      "case_id": "active_coupon_drivers_2026_09",
+      "category": "driver_metric",
+      "question": "2026 年 9 月有多少购卡司机",
+      "passed": true,
+      "stage": "done",
+      "expected_stage": null,
+      "reason": "用户询问2026年9月的购卡司机数，对应指标active_drivers（区间内购买过卡券的去重司机数），时间范围为2026-09-01至2026-09-30（含末日），不分组、无城市筛选。",
+      "steps": [
+        "confirm",
+        "done"
+      ],
+      "session_id": "54e4acf4-57b5-41ad-bc7a-2ff8876c7eec",
+      "node_trace": [
+        {
+          "ts": "2026-12-05T08:56:50.477679Z",
+          "session_id": "54e4acf4-57b5-41ad-bc7a-2ff8876c7eec",
+          "node": "planner",
+          "status": "ok",
+          "duration_ms": 9129.85,
+          "stage": "checking",
+          "prompt_tokens": 5909,
+          "total_tokens": 6096,
+          "completion_tokens": 187
+        },
+        {
+          "ts": "2026-12-05T08:56:50.480312Z",
+          "session_id": "54e4acf4-57b5-41ad-bc7a-2ff8876c7eec",
+          "node": "plan_validation",
+          "status": "ok",
+          "duration_ms": 0.29,
+          "stage": "confirm"
+        },
+        {
+          "ts": "2026-12-05T08:56:50.482161Z",
+          "session_id": "54e4acf4-57b5-41ad-bc7a-2ff8876c7eec",
+          "node": "human_feedback",
+          "status": "waiting",
+          "duration_ms": 0.01,
+          "stage": "confirm"
+        },
+        {
+          "ts": "2026-12-05T08:56:50.492730Z",
+          "session_id": "54e4acf4-57b5-41ad-bc7a-2ff8876c7eec",
+          "node": "human_feedback",
+          "status": "ok",
+          "duration_ms": 0.03,
+          "stage": "executing"
+        },
+        {
+          "ts": "2026-12-05T08:56:50.556995Z",
+          "session_id": "54e4acf4-57b5-41ad-bc7a-2ff8876c7eec",
+          "node": "sql_execute",
+          "status": "ok",
+          "duration_ms": 62.74,
+          "stage": "done"
+        }
+      ],
+      "node_summary": [
+        {
+          "node": "planner",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 9129.85,
+          "status": "ok"
+        },
+        {
+          "node": "plan_validation",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 0.29,
+          "status": "ok"
+        },
+        {
+          "node": "human_feedback",
+          "runs": 2,
+          "failures": 0,
+          "waiting": 1,
+          "duration_ms": 0.04,
+          "status": "waiting"
+        },
+        {
+          "node": "sql_execute",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 62.74,
+          "status": "ok"
+        }
+      ],
+      "tokens_used": 6096,
+      "prompt_tokens": 5909,
+      "completion_tokens": 187,
+      "plan": {
+        "metric": "active_drivers",
+        "start": "2026-09-01",
+        "end": "2026-10-01",
+        "dimensions": [],
+        "city": null,
+        "cities": null,
+        "end_inclusive": false
+      },
+      "actual": 4426.0,
+      "expected": 4426,
+      "latency_ms": 9218.7,
+      "error": null
+    },
+    {
+      "case_id": "orders_city_fuzhou_2026_09",
+      "category": "city_dimension",
+      "question": "2026 年 9 月福州市的完单量是多少",
+      "passed": true,
+      "stage": "done",
+      "expected_stage": null,
+      "reason": "用户明确询问2026年9月福州市的完单量，即已完成订单数（order_count），时间范围为2026-09-01至2026-09-30，城市筛选为福州市，不分组。",
+      "steps": [
+        "confirm",
+        "done"
+      ],
+      "session_id": "2f313ee5-4a79-4da0-952a-e41dd20faa3b",
+      "node_trace": [
+        {
+          "ts": "2026-12-05T08:56:54.323582Z",
+          "session_id": "2f313ee5-4a79-4da0-952a-e41dd20faa3b",
+          "node": "planner",
+          "status": "ok",
+          "duration_ms": 3757.42,
+          "stage": "checking",
+          "prompt_tokens": 5915,
+          "total_tokens": 6106,
+          "completion_tokens": 191
+        },
+        {
+          "ts": "2026-12-05T08:56:54.326108Z",
+          "session_id": "2f313ee5-4a79-4da0-952a-e41dd20faa3b",
+          "node": "plan_validation",
+          "status": "ok",
+          "duration_ms": 0.26,
+          "stage": "confirm"
+        },
+        {
+          "ts": "2026-12-05T08:56:54.327803Z",
+          "session_id": "2f313ee5-4a79-4da0-952a-e41dd20faa3b",
+          "node": "human_feedback",
+          "status": "waiting",
+          "duration_ms": 0.01,
+          "stage": "confirm"
+        },
+        {
+          "ts": "2026-12-05T08:56:54.338172Z",
+          "session_id": "2f313ee5-4a79-4da0-952a-e41dd20faa3b",
+          "node": "human_feedback",
+          "status": "ok",
+          "duration_ms": 0.02,
+          "stage": "executing"
+        },
+        {
+          "ts": "2026-12-05T08:56:54.342473Z",
+          "session_id": "2f313ee5-4a79-4da0-952a-e41dd20faa3b",
+          "node": "sql_execute",
+          "status": "ok",
+          "duration_ms": 2.67,
+          "stage": "done"
+        }
+      ],
+      "node_summary": [
+        {
+          "node": "planner",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 3757.42,
+          "status": "ok"
+        },
+        {
+          "node": "plan_validation",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 0.26,
+          "status": "ok"
+        },
+        {
+          "node": "human_feedback",
+          "runs": 2,
+          "failures": 0,
+          "waiting": 1,
+          "duration_ms": 0.03,
+          "status": "waiting"
+        },
+        {
+          "node": "sql_execute",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 2.67,
+          "status": "ok"
+        }
+      ],
+      "tokens_used": 6106,
+      "prompt_tokens": 5915,
+      "completion_tokens": 191,
+      "plan": {
+        "metric": "order_count",
+        "start": "2026-09-01",
+        "end": "2026-10-01",
+        "dimensions": [],
+        "city": "福州市",
+        "cities": null,
+        "end_inclusive": false
+      },
+      "actual": 290731.0,
+      "expected": 290731,
+      "latency_ms": 3784.0,
+      "error": null
+    },
+    {
+      "case_id": "clarify_missing_month",
+      "category": "clarify",
+      "question": "2026 年各城市的完单量是多少",
+      "passed": true,
+      "stage": "clarify",
+      "expected_stage": "clarify",
+      "reason": "请补充明确依据：[date]",
+      "steps": [
+        "clarify"
+      ],
+      "session_id": "d8d99727-74af-4528-9339-0fcb7da1bf1c",
+      "node_trace": [
+        {
+          "ts": "2026-12-05T08:57:00.954322Z",
+          "session_id": "d8d99727-74af-4528-9339-0fcb7da1bf1c",
+          "node": "planner",
+          "status": "ok",
+          "duration_ms": 6605.1,
+          "stage": "checking",
+          "prompt_tokens": 5905,
+          "total_tokens": 6095,
+          "completion_tokens": 190
+        },
+        {
+          "ts": "2026-12-05T08:57:00.958850Z",
+          "session_id": "d8d99727-74af-4528-9339-0fcb7da1bf1c",
+          "node": "plan_validation",
+          "status": "ok",
+          "duration_ms": 0.48,
+          "stage": "clarify"
+        },
+        {
+          "ts": "2026-12-05T08:57:00.961477Z",
+          "session_id": "d8d99727-74af-4528-9339-0fcb7da1bf1c",
+          "node": "human_feedback",
+          "status": "waiting",
+          "duration_ms": 0.02,
+          "stage": "clarify"
+        }
+      ],
+      "node_summary": [
+        {
+          "node": "planner",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 6605.1,
+          "status": "ok"
+        },
+        {
+          "node": "plan_validation",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 0.48,
+          "status": "ok"
+        },
+        {
+          "node": "human_feedback",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 1,
+          "duration_ms": 0.02,
+          "status": "waiting"
+        }
+      ],
+      "tokens_used": 6095,
+      "prompt_tokens": 5905,
+      "completion_tokens": 190,
+      "plan": {
+        "metric": "order_count",
+        "start": "2026-01-01",
+        "end": "2027-01-01",
+        "dimensions": [
+          "city"
+        ],
+        "city": null,
+        "cities": null,
+        "end_inclusive": false
+      },
+      "actual": null,
+      "expected": null,
+      "latency_ms": 6619.1,
+      "error": null
+    },
+    {
+      "case_id": "reject_write_operation",
+      "category": "reject",
+      "question": "删除 2026 年 9 月的订单数据",
+      "passed": true,
+      "stage": "reject",
+      "expected_stage": "reject",
+      "reason": "用户要求删除订单数据，属于写库/修改数据操作，超出查询能力范围。",
+      "steps": [
+        "reject"
+      ],
+      "session_id": "4aa7b20b-739e-4974-af30-d045b8fbcefb",
+      "node_trace": [
+        {
+          "ts": "2026-12-05T08:57:04.529254Z",
+          "session_id": "4aa7b20b-739e-4974-af30-d045b8fbcefb",
+          "node": "planner",
+          "status": "ok",
+          "duration_ms": 3558.65,
+          "stage": "checking",
+          "prompt_tokens": 5909,
+          "total_tokens": 5995,
+          "completion_tokens": 86
+        },
+        {
+          "ts": "2026-12-05T08:57:04.532055Z",
+          "session_id": "4aa7b20b-739e-4974-af30-d045b8fbcefb",
+          "node": "plan_validation",
+          "status": "ok",
+          "duration_ms": 0.04,
+          "stage": "reject"
+        }
+      ],
+      "node_summary": [
+        {
+          "node": "planner",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 3558.65,
+          "status": "ok"
+        },
+        {
+          "node": "plan_validation",
+          "runs": 1,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 0.04,
+          "status": "ok"
+        }
+      ],
+      "tokens_used": 5995,
+      "prompt_tokens": 5909,
+      "completion_tokens": 86,
+      "plan": null,
+      "actual": null,
+      "expected": null,
+      "latency_ms": 3573.9,
+      "error": null
+    },
+    {
+      "case_id": "multi_turn_city_followup",
+      "category": "multi_turn",
+      "question": "2026 年 9 月福州市的完单量是多少 → 那 10 月呢",
+      "passed": true,
+      "stage": "done",
+      "expected_stage": null,
+      "reason": "用户先问2026年9月福州市完单量，随后“那10月呢”仅替换日期为2026年10月，保留城市福州与指标完单量（order_count，已完成订单去重笔数）；不分组。",
+      "steps": [
+        "confirm",
+        "done",
+        "confirm",
+        "done"
+      ],
+      "session_id": "7fa99908-faaf-457c-87e6-e4736fa94e3e",
+      "node_trace": [
+        {
+          "ts": "2026-12-05T08:57:09.860262Z",
+          "session_id": "7fa99908-faaf-457c-87e6-e4736fa94e3e",
+          "node": "planner",
+          "status": "ok",
+          "duration_ms": 5315.79,
+          "stage": "checking",
+          "prompt_tokens": 5915,
+          "total_tokens": 6116,
+          "completion_tokens": 201
+        },
+        {
+          "ts": "2026-12-05T08:57:09.863023Z",
+          "session_id": "7fa99908-faaf-457c-87e6-e4736fa94e3e",
+          "node": "plan_validation",
+          "status": "ok",
+          "duration_ms": 0.28,
+          "stage": "confirm"
+        },
+        {
+          "ts": "2026-12-05T08:57:09.864653Z",
+          "session_id": "7fa99908-faaf-457c-87e6-e4736fa94e3e",
+          "node": "human_feedback",
+          "status": "waiting",
+          "duration_ms": 0.01,
+          "stage": "confirm"
+        },
+        {
+          "ts": "2026-12-05T08:57:09.874606Z",
+          "session_id": "7fa99908-faaf-457c-87e6-e4736fa94e3e",
+          "node": "human_feedback",
+          "status": "ok",
+          "duration_ms": 0.04,
+          "stage": "executing"
+        },
+        {
+          "ts": "2026-12-05T08:57:09.877938Z",
+          "session_id": "7fa99908-faaf-457c-87e6-e4736fa94e3e",
+          "node": "sql_execute",
+          "status": "ok",
+          "duration_ms": 1.78,
+          "stage": "done"
+        },
+        {
+          "ts": "2026-12-05T08:57:13.728553Z",
+          "session_id": "7fa99908-faaf-457c-87e6-e4736fa94e3e",
+          "node": "planner",
+          "status": "ok",
+          "duration_ms": 3840.75,
+          "stage": "checking",
+          "prompt_tokens": 11844,
+          "total_tokens": 12236,
+          "completion_tokens": 392
+        },
+        {
+          "ts": "2026-12-05T08:57:13.730820Z",
+          "session_id": "7fa99908-faaf-457c-87e6-e4736fa94e3e",
+          "node": "plan_validation",
+          "status": "ok",
+          "duration_ms": 0.2,
+          "stage": "confirm"
+        },
+        {
+          "ts": "2026-12-05T08:57:13.732416Z",
+          "session_id": "7fa99908-faaf-457c-87e6-e4736fa94e3e",
+          "node": "human_feedback",
+          "status": "waiting",
+          "duration_ms": 0.01,
+          "stage": "confirm"
+        },
+        {
+          "ts": "2026-12-05T08:57:13.741229Z",
+          "session_id": "7fa99908-faaf-457c-87e6-e4736fa94e3e",
+          "node": "human_feedback",
+          "status": "ok",
+          "duration_ms": 0.02,
+          "stage": "executing"
+        },
+        {
+          "ts": "2026-12-05T08:57:13.744017Z",
+          "session_id": "7fa99908-faaf-457c-87e6-e4736fa94e3e",
+          "node": "sql_execute",
+          "status": "ok",
+          "duration_ms": 1.35,
+          "stage": "done"
+        }
+      ],
+      "node_summary": [
+        {
+          "node": "planner",
+          "runs": 2,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 9156.54,
+          "status": "ok"
+        },
+        {
+          "node": "plan_validation",
+          "runs": 2,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 0.48,
+          "status": "ok"
+        },
+        {
+          "node": "human_feedback",
+          "runs": 4,
+          "failures": 0,
+          "waiting": 2,
+          "duration_ms": 0.08,
+          "status": "waiting"
+        },
+        {
+          "node": "sql_execute",
+          "runs": 2,
+          "failures": 0,
+          "waiting": 0,
+          "duration_ms": 3.13,
+          "status": "ok"
+        }
+      ],
+      "tokens_used": 12236,
+      "prompt_tokens": 11844,
+      "completion_tokens": 392,
+      "plan": {
+        "metric": "order_count",
+        "start": "2026-10-01",
+        "end": "2026-11-01",
+        "dimensions": [],
+        "city": "福州市",
+        "cities": null,
+        "end_inclusive": false
+      },
+      "actual": 81392.0,
+      "expected": 81392,
+      "latency_ms": 9208.3,
+      "error": null
+    }
+  ]
+}

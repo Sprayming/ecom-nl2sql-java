@@ -1,0 +1,203 @@
+{
+  "models": {
+    "ads_city_day_metric": {
+      "description": "城市×品牌×日指标宽表，真实数据覆盖 2026-08-01 至 2026-10-08。dt日期，gmv司机侧成交额，order_count完成单数，cancelled_orders应答后取消单数（司机+乘客），avg_order_amount客单价，active_drivers完单司机人次，coupon_issued购卡人数，coupon_used核销人数。"
+    },
+    "ads_driver_day_metric": {
+      "description": "司机×日卡券宽表，仅覆盖购卡司机。dt日期，driver_id司机，city_name城市，driver_level司机分层（源表司机等级为空，用近30天tsh分层代替），order_count核销订单数，gmv核销流水，coupon_cnt购卡笔数，buy_amount购卡金额，refund_amount退款金额，online_hours在线时长。"
+    },
+    "ads_coupon_day_metric": {
+      "description": "券类型×城市×日宽表。dt日期，city_name城市，coupon_type券类型（单日卡/单日时段卡/多日卡/月卡/其他），coupon_issued购卡人数，coupon_used核销人数，redeem_orders核销订单数，sale_revenue售卡收入，subsidy补贴。"
+    }
+  },
+  "relationships": [],
+  "metrics": {
+    "gmv": {
+      "name": "成交额",
+      "aliases": ["GMV", "流水", "销售额", "成交金额", "营收", "交易额", "总金额"],
+      "description": "完成订单实付金额之和，按订单日期归属；取消与退款订单不计入。",
+      "dimensions": ["none", "day", "month", "city"],
+      "tables": ["ads_city_day_metric"],
+      "source": "ads_city_day_metric a",
+      "timeColumn": "a.dt",
+      "condition": "1 = 1",
+      "expression": "ROUND(COALESCE(SUM(a.gmv), 0), 2)",
+      "groups": {
+        "city": "a.city_name"
+      },
+      "dimensionJoins": {
+        "city": ""
+      },
+      "dimensionTables": {
+        "city": "ads_city_day_metric"
+      },
+      "format": "money"
+    },
+    "order_count": {
+      "name": "订单量",
+      "aliases": ["单量", "订单数", "多少单", "完成单量", "总订单数"],
+      "description": "完成订单数，按订单日期归属；取消与退款订单不计入。",
+      "dimensions": ["none", "day", "month", "city"],
+      "tables": ["ads_city_day_metric"],
+      "source": "ads_city_day_metric a",
+      "timeColumn": "a.dt",
+      "condition": "1 = 1",
+      "expression": "COALESCE(SUM(a.order_count), 0)",
+      "groups": {
+        "city": "a.city_name"
+      },
+      "dimensionJoins": {
+        "city": ""
+      },
+      "dimensionTables": {
+        "city": "ads_city_day_metric"
+      },
+      "format": "count"
+    },
+    "avg_order_amount": {
+      "name": "客单价",
+      "aliases": ["平均订单金额", "单均价", "每单收入", "平均金额"],
+      "description": "成交额除以完成单数，按订单日期归属；分母为 0 时返回空值。",
+      "dimensions": ["none", "day", "month", "city"],
+      "tables": ["ads_city_day_metric"],
+      "source": "ads_city_day_metric a",
+      "timeColumn": "a.dt",
+      "condition": "1 = 1",
+      "expression": "ROUND(SUM(a.gmv) * 1.0 / NULLIF(SUM(a.order_count), 0), 2)",
+      "groups": {
+        "city": "a.city_name"
+      },
+      "dimensionJoins": {
+        "city": ""
+      },
+      "dimensionTables": {
+        "city": "ads_city_day_metric"
+      },
+      "format": "money"
+    },
+    "cancel_rate": {
+      "name": "取消率",
+      "aliases": ["应答后取消率", "取消订单占比", "订单取消率"],
+      "description": "应答后司机取消量与乘客取消量之和，除以完单量与应答后取消量之和；按订单日期归属，不含未应答发单。",
+      "dimensions": ["none", "day", "month", "city"],
+      "tables": ["ads_city_day_metric"],
+      "source": "ads_city_day_metric a",
+      "timeColumn": "a.dt",
+      "condition": "1 = 1",
+      "expression": "ROUND(SUM(a.cancelled_orders) * 1.0 / NULLIF(SUM(a.order_count) + SUM(a.cancelled_orders), 0), 4)",
+      "groups": {
+        "city": "a.city_name"
+      },
+      "dimensionJoins": {
+        "city": ""
+      },
+      "dimensionTables": {
+        "city": "ads_city_day_metric"
+      },
+      "format": "percent"
+    },
+    "coupon_issued": {
+      "name": "购卡人数",
+      "aliases": ["购卡人数", "发券量", "购卡量", "买卡人数"],
+      "description": "区间内购买卡券的人数，按商品维度求和；真实源表没有发券流水，用购卡人数近似。",
+      "dimensions": ["none", "day", "month", "coupon_type"],
+      "tables": ["ads_coupon_day_metric"],
+      "source": "ads_coupon_day_metric a",
+      "timeColumn": "a.dt",
+      "condition": "1 = 1",
+      "expression": "COALESCE(SUM(a.coupon_issued), 0)",
+      "groups": {
+        "city": "a.city_name",
+        "coupon_type": "a.coupon_type"
+      },
+      "dimensionJoins": {},
+      "dimensionTables": {
+        "city": "ads_coupon_day_metric",
+        "coupon_type": "ads_coupon_day_metric"
+      },
+      "format": "count"
+    },
+    "coupon_used": {
+      "name": "核销人数",
+      "aliases": ["核销人数", "核销数", "用券人数", "已核销人数"],
+      "description": "区间内核销卡券的人数，按商品维度求和；跨天卡会导致核销人数大于购卡人数。",
+      "dimensions": ["none", "day", "month", "coupon_type"],
+      "tables": ["ads_coupon_day_metric"],
+      "source": "ads_coupon_day_metric a",
+      "timeColumn": "a.dt",
+      "condition": "1 = 1",
+      "expression": "COALESCE(SUM(a.coupon_used), 0)",
+      "groups": {
+        "city": "a.city_name",
+        "coupon_type": "a.coupon_type"
+      },
+      "dimensionJoins": {},
+      "dimensionTables": {
+        "city": "ads_coupon_day_metric",
+        "coupon_type": "ads_coupon_day_metric"
+      },
+      "format": "count"
+    },
+    "redemption_rate": {
+      "name": "核销率",
+      "aliases": ["券核销率", "卡券核销率"],
+      "description": "核销人数占购卡人数的比例（购卡口径）；没有发放/领取/结算流水，跨天卡会使结果大于 1。",
+      "dimensions": ["none", "day", "month", "coupon_type"],
+      "tables": ["ads_coupon_day_metric"],
+      "source": "ads_coupon_day_metric a",
+      "timeColumn": "a.dt",
+      "condition": "1 = 1",
+      "expression": "ROUND(SUM(a.coupon_used) * 1.0 / NULLIF(SUM(a.coupon_issued), 0), 4)",
+      "groups": {
+        "city": "a.city_name",
+        "coupon_type": "a.coupon_type"
+      },
+      "dimensionJoins": {},
+      "dimensionTables": {
+        "city": "ads_coupon_day_metric",
+        "coupon_type": "ads_coupon_day_metric"
+      },
+      "format": "percent"
+    },
+    "active_drivers": {
+      "name": "购卡司机数",
+      "aliases": ["购卡司机", "活跃司机", "司机数", "买卡司机"],
+      "description": "区间内购买过卡券的去重司机数；真实数据只覆盖购卡司机，不能代表全量在线或接单司机。",
+      "dimensions": ["none", "day", "month", "city", "driver_level"],
+      "tables": ["ads_driver_day_metric"],
+      "source": "ads_driver_day_metric a",
+      "timeColumn": "a.dt",
+      "condition": "1 = 1",
+      "expression": "COUNT(DISTINCT a.driver_id)",
+      "groups": {
+        "city": "a.city_name",
+        "driver_level": "a.driver_level"
+      },
+      "dimensionJoins": {
+        "city": ""
+      },
+      "dimensionTables": {
+        "city": "ads_driver_day_metric",
+        "driver_level": "ads_driver_day_metric"
+      },
+      "format": "count"
+    }
+  },
+  "ambiguousTerms": {
+    "核销率": "真实数据只有购卡口径：核销人数 / 购卡人数；没有发放、领取或结算流水。",
+    "单量": "默认指已完成订单，不含取消与退款。",
+    "订单量": "默认指已完成订单，不含取消与退款。",
+    "销售额": "默认指已完成订单金额，取消与退款不计入。",
+    "GMV": "默认指已完成订单金额，取消与退款不计入。",
+    "取消率": "默认指应答后取消：司机取消 + 乘客取消，分母为完单量 + 应答后取消量；不含未应答发单。",
+    "活跃": "本系统只提供购卡司机数；不提供全量在线司机或接单司机。"
+  },
+  "dimensionDefinitions": {
+    "none": "不分组，整个区间返回一个数",
+    "day": "按自然日分组",
+    "month": "按自然月分组",
+    "city": "按城市分组或筛选（使用城市名）",
+    "coupon_type": "按卡券类型分组（仅卡券类指标支持）",
+    "driver_level": "按司机近30天tsh分层分组（仅购卡司机指标支持）"
+  }
+}
