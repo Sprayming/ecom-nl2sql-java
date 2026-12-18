@@ -1,8 +1,8 @@
 'use strict';
 const $ = id => document.getElementById(id);
-const labels = {gmv:'成交额',order_count:'订单量',avg_order_amount:'客单价',cancel_rate:'取消率',active_drivers:'购卡司机数',coupon_issued:'购卡人数',coupon_used:'核销人数',redemption_rate:'核销率'};
-const dimensions = {none:'合计（不分组）',day:'按天',month:'按月',city:'按城市',driver_level:'按司机分层（tsh）',coupon_type:'按券类型'};
-const allowed = {gmv:['none','day','month','city'],order_count:['none','day','month','city'],avg_order_amount:['none','day','month','city'],cancel_rate:['none','day','month','city'],active_drivers:['none','day','month','city','driver_level'],coupon_issued:['none','day','month','city','coupon_type'],coupon_used:['none','day','month','city','coupon_type'],redemption_rate:['none','day','month','city','coupon_type']};
+const labels = {gmv:'成交额',order_count:'订单量',avg_order_amount:'客单价',refund_rate:'退款率',refund_orders:'退款单量',after_sale_orders:'售后单量',refund_amount:'退款金额',refund_completion_rate:'退款完成率',active_buyers:'下单买家数'};
+const dimensions = {none:'合计（不分组）',day:'按天',month:'按月',city:'按城市',after_sale_reason:'按售后原因',buyer_level:'按买家分层'};
+const allowed = {gmv:['none','day','month','city'],order_count:['none','day','month','city'],avg_order_amount:['none','day','month','city'],refund_rate:['none','day','month','city'],refund_orders:['none','day','month','city'],after_sale_orders:['none','day','month','city','after_sale_reason'],refund_amount:['none','day','month','city','after_sale_reason'],refund_completion_rate:['none','day','month','city','after_sale_reason'],active_buyers:['none','day','month','city','buyer_level']};
 let session = null, busy = false;
 function dayOffset(value, days) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) throw new Error('请选择完整日期。');
@@ -42,15 +42,14 @@ function buildQuestion() {
   const metric=$('metric').value, start=$('start').value, end=$('end').value, groups=selectedDimensions();
   dayOffset(start,0);dayOffset(end,0);if(start>end) throw new Error('结束日期不能早于开始日期。');
   const period=start===end?cnDate(start):`${cnDate(start)}至${cnDate(end)}`;
-  const phrasing={gmv:'成交额，已完成订单金额',order_count:'订单量，已完成订单去重笔数',avg_order_amount:'客单价，已完成订单平均金额',cancel_rate:'取消率，应答后司机与乘客取消量除以完单量与取消量之和',active_drivers:'购卡司机数，区间内购买过卡券的去重司机',coupon_issued:'购卡人数',coupon_used:'核销人数',redemption_rate:'核销率，核销人数除以购卡人数'};
+  const phrasing={gmv:'成交额，成交订单实付金额',order_count:'订单量，成交订单笔数',avg_order_amount:'客单价，成交额除以成交单数',refund_rate:'退款率，退款单量除以成交单量',refund_orders:'退款单量，当日发起退款的订单笔数',after_sale_orders:'售后单量，按售后原因归集的售后单量',refund_amount:'退款金额，售后单申请退款金额合计',refund_completion_rate:'退款完成率，审批通过量除以售后单量',active_buyers:'下单买家数，区间内下过单的去重买家'};
   const label=groups.length?`${groups.map(key=>dimensions[key]).join('、')}统计`:'汇总';
   $('question').value=`${period}，${label}${phrasing[metric]}。`;
 }
 function unit(metric) {
-  if (['gmv','avg_order_amount'].includes(metric)) return '金额单位：元';
-  if (['cancel_rate','redemption_rate'].includes(metric)) return '比例（0—1）';
-  if (['coupon_issued','coupon_used'].includes(metric)) return '数量单位：人';
-  if (metric==='active_drivers') return '数量单位：人';
+  if (['gmv','avg_order_amount','refund_amount'].includes(metric)) return '金额单位：元';
+  if (['refund_rate','refund_completion_rate'].includes(metric)) return '比例（0—1）';
+  if (metric==='active_buyers') return '数量单位：人';
   return '数量单位：单';
 }
 function entry(key,value) {const row=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=key;dd.textContent=value;row.append(dt,dd);return row;}
@@ -115,13 +114,13 @@ document.querySelectorAll('nav a[href^="#"]').forEach(link=>link.addEventListene
   target.scrollIntoView({behavior:'smooth',block:'start'});
   document.querySelectorAll('nav a').forEach(item=>item.classList.toggle('active',item===link));
 }));
-const examples={gmv:['gmv','day','2026-08-01','2026-08-31'],cancel_rate:['cancel_rate','city','2026-08-01','2026-08-31'],coupon_used:['coupon_used','month','2026-08-01','2026-09-30']};
+const examples={gmv:['gmv','day','2026-08-01','2026-08-31'],refund_rate:['refund_rate','city','2026-08-01','2026-08-31'],after_sale_orders:['after_sale_orders','after_sale_reason','2026-08-01','2026-08-31']};
 document.querySelectorAll('[data-example]').forEach(button=>button.addEventListener('click',()=>{const[m,d,s,e]=examples[button.dataset.example];$('metric').value=m;updateDimensions();for(const option of $('dimension').options) option.selected=option.value===d;$('start').value=s;$('end').value=e;buildQuestion();$('question').focus();}));
 $('download').addEventListener('click',()=>{
   const escape=value=>{if(value===null||value===undefined)return'';if(typeof value==='number')return String(value);const s=String(value);if(/^[=+@-]/.test(s))return"'"+s;return/[",\r\n]/.test(s)?'"'+s.replaceAll('"','""')+'"':s;};
   const plan=session.decision.plan, headings=[...(plan.dimensions||[]).map(key=>dimensions[key]),'数值'];
   const csv='\ufeff'+[headings,...session.rows].map(row=>row.map(escape).join(',')).join('\r\n');
-  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download='网约车问数结果.csv';link.click();URL.revokeObjectURL(url);
+  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download='电商售后问数结果.csv';link.click();URL.revokeObjectURL(url);
 });
 (async()=>{updateDimensions();for(const option of $('dimension').options) option.selected=option.value==='day';
   try{const choices=await request('/choices');$('choice-metric').replaceChildren(...Object.entries(choices).map(([key,value])=>new Option(value,key)));const id=localStorage.getItem('ride.session');if(id){session=await request('/sessions/'+encodeURIComponent(id));render();}}

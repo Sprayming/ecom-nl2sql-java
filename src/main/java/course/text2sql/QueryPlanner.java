@@ -19,7 +19,9 @@ public class QueryPlanner {
                 .tools(ToolCallbacks.from(Catalog.DATA))
                 .outputSchema(Json.resource("decision-schema.json")).build();
         UsageCapture.reset();
-        var message = agent.call(Json.write(Map.of("messages_oldest_first", session.messages)));
+        // 目录随消息内联下发：政策已明确不通过工具读取目录，模型单轮即可拿到指标与口径。
+        var message = agent.call(Json.write(Map.of("catalog", Catalog.DATA.readCatalog(),
+                "messages_oldest_first", session.messages)));
         int[] usage = UsageCapture.snapshot();
         session.promptTokens += usage[0];
         session.completionTokens += usage[1];

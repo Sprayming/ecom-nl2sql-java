@@ -15,7 +15,7 @@ import static course.text2sql.Types.*;
 /** 教学模拟验证流程，与真实模型得分分开。 */
 class WorkflowTest {
     static String databaseUrl() {
-        return "jdbc:sqlite:" + System.getProperty("ride.db", "data/ride_hailing.db");
+        return "jdbc:sqlite:" + System.getProperty("nl2sql.db", "data/ecommerce_ops.db");
     }
     @Test void choicesCheckpointAndConcurrentConfirmation(@TempDir Path folder) throws Exception {
         var saver = SaverConfig.builder().register(FileSystemSaver.builder().targetFolder(folder).build()).build();
@@ -24,7 +24,7 @@ class WorkflowTest {
             @Override public Decision interpret(Session s) {
                 return new Decision("clarify", "请选择日期", List.of("date"),
                         new Plan("gmv", null, null, List.of("city"), null, null, true),
-                        List.of("orders", "drivers"), Map.of(
+                        List.of("ads_order_day_metric"), Map.of(
                             "metric", List.of(new Evidence(0,"成交额")),
                             "dimension", List.of(new Evidence(0,"按城市"))));
             }

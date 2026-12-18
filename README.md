@@ -1,8 +1,8 @@
-# NL2SQL 智能问数（Java / Spring AI 版）
+# 电商订单售后（退款）NL2SQL 智能问数（Java / Spring AI 版）
 
-把「用自然语言问数据」做成一条受控链路：模型只输出结构化计划，程序负责校验、编译和执行。
+把「用自然语言问数据」做成一条受控链路：模型只输出结构化计划，程序负责校验、编译和执行。业务场景是电商订单售后运营：成交额、订单量、客单价、退款率、售后单量与退款金额。
 
-与 [ride-nl2sql-python](../ride-nl2sql-python) 是同一套语义层约定的两份实现——Python 版侧重 LangGraph 与多 Agent 编排，这一版侧重 **Spring AI + Redisson 会话 checkpoint**，可以对照阅读同一份契约在两种技术栈下怎么落地。
+与 [ecom-nl2sql-python](../ecom-nl2sql-python) 是同一套语义层约定的两份实现——Python 版侧重 LangGraph 与多 Agent 编排，这一版侧重 **Spring AI + Redisson 会话 checkpoint**，可以对照阅读同一份契约在两种技术栈下怎么落地。
 
 ## 核心约束
 
@@ -36,9 +36,9 @@ planner ──(checking)──> plan_validation ──(confirm/clarify)──> h
 
 `src/main/resources/semantic-model.json` 定义模型能看到的一切：
 
-- **8 个指标**：`gmv`、`order_count`、`avg_order_amount`、`cancel_rate`、`coupon_issued`、`coupon_used`、`redemption_rate`、`active_drivers`
-- **6 个维度定义**与 **7 个歧义词**（如「单量」在不同上下文下的口径）
-- **3 个逻辑模型**映射到底层宽表
+- **9 个指标**：`gmv`、`order_count`、`avg_order_amount`、`refund_rate`、`refund_orders`、`after_sale_orders`、`refund_amount`、`refund_completion_rate`、`active_buyers`
+- **6 个维度定义**与 **8 个歧义词**（如「退款率」在不同上下文下的口径）
+- **3 个逻辑模型**映射到底层宽表（订单 / 售后 / 买家）
 
 模型拿不到物理表结构和写权限，只能通过目录工具看到这份 JSON 暴露的内容。
 
@@ -60,7 +60,7 @@ planner ──(checking)──> plan_validation ──(confirm/clarify)──> h
 cp .env.example .env    # 填入 SILICONFLOW_API_KEY
 
 # 先启动 MySQL 主库（由数据中台项目提供）
-cd ../ride-data-platform && docker compose -f docker-compose.mysql.yml up -d && cd -
+cd ../ecom-data-platform && docker compose -f docker-compose.mysql.yml up -d && cd -
 
 docker compose up --build
 # 打开 http://127.0.0.1:18080
@@ -84,7 +84,7 @@ mvn spring-boot:run
 ## 评测
 
 ```bash
-../ride-data-platform/.venv/bin/python eval/nl2sql/run_eval.py \
+../ecom-data-platform/.venv/bin/python eval/nl2sql/run_eval.py \
     --seed 42 --json-out eval/nl2sql/reports/latest.json
 ```
 
@@ -92,10 +92,12 @@ mvn spring-boot:run
 
 `run_e2e_eval.py` 走真实链路，需要模型 Key 和服务已启动。
 
+单测默认连本地 SQLite 副本 `data/ecommerce_ops.db`（不入 git），新增/变更 ADS 宽表后先执行 `python3 eval/nl2sql/sync_sqlite.py` 从 `ride_platform` 同步三张规则宽表，再跑 `mvn test`。
+
 ## 目录
 
 ```
-ride-nl2sql-java/
+ecom-nl2sql-java/
 ├── src/main/java/course/text2sql/
 │   ├── Workflow.java              # 状态图：规划 → 校验 → 确认 → 执行
 │   ├── QueryPlanner.java          # 模型调用与结构化输出
@@ -117,6 +119,6 @@ ride-nl2sql-java/
 ## 能力边界
 
 - 只读，没有任何写操作入口；也没有鉴权与多租户，属于演示级服务。
-- 语义层只覆盖 8 个指标，长尾问题只能澄清或拒绝，不支持自由 SQL。
+- 语义层只覆盖 9 个指标，长尾问题只能澄清或拒绝，不支持自由 SQL。
 - `gold_only` 评测不产出 `execution_accuracy`，相关字段写 `null` 保留键位，避免跨模式对比时字段消失。
 - 依赖上游数据中台的 ADS 宽表；没有建好数仓就跑不起来。

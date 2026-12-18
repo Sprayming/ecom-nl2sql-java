@@ -17,14 +17,14 @@
           "properties": {
             "metric": {
               "type": ["string", "null"],
-              "enum": ["gmv", "order_count", "avg_order_amount", "cancel_rate", "coupon_issued", "coupon_used", "redemption_rate", "active_drivers", null]
+              "enum": ["gmv", "order_count", "avg_order_amount", "refund_rate", "refund_orders", "after_sale_orders", "refund_amount", "refund_completion_rate", "active_buyers", "category_gmv", "category_gmv_share", "goods_order_cnt", "freight_income", "avg_freight", "goods_refund_rate", "card_apply_cnt", "card_approved_cnt", "card_refund_amount", "card_approve_rate", "card_redeem_reject_cnt", "card_redeem_reject_rate", null]
             },
             "start": { "type": ["string", "null"] },
             "end": { "type": ["string", "null"] },
             "dimensions": {
               "type": "array",
               "maxItems": 2,
-              "items": { "type": "string", "enum": ["none", "day", "month", "city", "coupon_type", "driver_level"] }
+              "items": { "type": "string", "enum": ["none", "day", "month", "city", "after_sale_reason", "buyer_level", "category", "sub_category", "freight_zone"] }
             },
             "city": { "type": ["string", "null"] },
             "cities": {

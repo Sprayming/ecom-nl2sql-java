@@ -1,89 +1,89 @@
 {
   "name": "ride_nl2sql",
-  "version": "v3",
-  "description": "ride-nl2sql-java 的 gold SQL 评测集。题目面向 Java 语义模型，gold SQL 直接跑在中台 MySQL 的三张 ADS 宽表上；expected 为 2026-12-03 数据版本的基准值，数据重跑后需同步升版本。",
+  "version": "v5",
+  "description": "ecom-nl2sql-java 的 gold SQL 评测集。早期 case 沿用电商订单售后口径（gold 直接跑在中台 MySQL 的订单/售后/买家三张 ADS 宽表上）；v5 新增实物运费与权益卡退款两条规则用例，gold 全部按 ride_platform 库 ads_goods_city_day / ads_mall_category_day / ads_card_refund_city_day 真实数据重算，数据覆盖 2026-08-01 至 2026-10-08，故区间统一写作 dt >= '2026-08-01' AND dt < '2026-10-09'。",
   "cases": [
     {
       "case_id": "gmv_2026_09",
       "category": "single_metric",
       "question": "2026 年 9 月成交额是多少",
-      "gold_sql": "SELECT COALESCE(SUM(gmv), 0) FROM ads_city_day_metric WHERE dt >= '2026-09-01' AND dt < '2026-10-01'",
-      "expected": 16655291.84
+      "gold_sql": "SELECT COALESCE(SUM(gmv), 0) FROM ads_order_day_metric WHERE dt >= '2026-09-01' AND dt < '2026-10-01'",
+      "expected": 11479350.85
     },
     {
       "case_id": "orders_2026_09",
       "category": "single_metric",
-      "question": "2026 年 9 月完单量是多少",
-      "gold_sql": "SELECT COALESCE(SUM(order_count), 0) FROM ads_city_day_metric WHERE dt >= '2026-09-01' AND dt < '2026-10-01'",
-      "expected": 1239320
+      "question": "2026 年 9 月成交单量是多少",
+      "gold_sql": "SELECT COALESCE(SUM(order_count), 0) FROM ads_order_day_metric WHERE dt >= '2026-09-01' AND dt < '2026-10-01'",
+      "expected": 97202
     },
     {
       "case_id": "avg_price_2026_09",
       "category": "ratio_metric",
       "question": "2026 年 9 月客单价是多少",
-      "gold_sql": "SELECT ROUND(SUM(gmv) / NULLIF(SUM(order_count), 0), 2) FROM ads_city_day_metric WHERE dt >= '2026-09-01' AND dt < '2026-10-01'",
-      "expected": 13.44
+      "gold_sql": "SELECT ROUND(SUM(gmv) * 1.0 / NULLIF(SUM(order_count), 0), 2) FROM ads_order_day_metric WHERE dt >= '2026-09-01' AND dt < '2026-10-01'",
+      "expected": 118.1
     },
     {
-      "case_id": "cancel_rate_2026_09",
+      "case_id": "refund_rate_2026_09",
       "category": "ratio_metric",
-      "question": "2026 年 9 月应答后取消率是多少",
-      "gold_sql": "SELECT ROUND(SUM(cancelled_orders) / NULLIF(SUM(order_count) + SUM(cancelled_orders), 0), 4) FROM ads_city_day_metric WHERE dt >= '2026-09-01' AND dt < '2026-10-01'",
-      "expected": 0.125
+      "question": "2026 年 9 月退款率是多少",
+      "gold_sql": "SELECT ROUND(SUM(refund_orders) * 1.0 / NULLIF(SUM(order_count), 0), 4) FROM ads_order_day_metric WHERE dt >= '2026-09-01' AND dt < '2026-10-01'",
+      "expected": 0.0594
     },
     {
       "case_id": "gmv_2026_08",
       "category": "single_metric",
       "question": "2026 年 8 月成交额是多少",
-      "gold_sql": "SELECT COALESCE(SUM(gmv), 0) FROM ads_city_day_metric WHERE dt >= '2026-08-01' AND dt < '2026-09-01'",
-      "expected": 18419659.61
+      "gold_sql": "SELECT COALESCE(SUM(gmv), 0) FROM ads_order_day_metric WHERE dt >= '2026-08-01' AND dt < '2026-09-01'",
+      "expected": 12091504.91
     },
     {
       "case_id": "gmv_2026_10",
       "category": "single_metric",
       "question": "2026 年 10 月成交额是多少",
-      "gold_sql": "SELECT COALESCE(SUM(gmv), 0) FROM ads_city_day_metric WHERE dt >= '2026-10-01' AND dt < '2026-11-01'",
-      "expected": 5149240.1
+      "gold_sql": "SELECT COALESCE(SUM(gmv), 0) FROM ads_order_day_metric WHERE dt >= '2026-10-01' AND dt < '2026-11-01'",
+      "expected": 3128883.53
     },
     {
-      "case_id": "cancel_rate_2026_10",
+      "case_id": "refund_rate_2026_10",
       "category": "ratio_metric",
-      "question": "2026 年 10 月应答后取消率是多少",
-      "gold_sql": "SELECT ROUND(SUM(cancelled_orders) / NULLIF(SUM(order_count) + SUM(cancelled_orders), 0), 4) FROM ads_city_day_metric WHERE dt >= '2026-10-01' AND dt < '2026-11-01'",
-      "expected": 0.137
+      "question": "2026 年 10 月退款率是多少",
+      "gold_sql": "SELECT ROUND(SUM(refund_orders) * 1.0 / NULLIF(SUM(order_count), 0), 4) FROM ads_order_day_metric WHERE dt >= '2026-10-01' AND dt < '2026-11-01'",
+      "expected": 0.0612
     },
     {
-      "case_id": "coupon_buyers_2026_09",
-      "category": "coupon_metric",
-      "question": "2026 年 9 月购卡人数是多少",
-      "gold_sql": "SELECT COALESCE(SUM(coupon_issued), 0) FROM ads_coupon_day_metric WHERE dt >= '2026-09-01' AND dt < '2026-10-01'",
-      "expected": 45479
+      "case_id": "after_sale_orders_2026_09",
+      "category": "after_sale_metric",
+      "question": "2026 年 9 月售后单量是多少",
+      "gold_sql": "SELECT COALESCE(SUM(after_sale_orders), 0) FROM ads_after_sale_day_metric WHERE dt >= '2026-09-01' AND dt < '2026-10-01'",
+      "expected": 5788
     },
     {
-      "case_id": "coupon_redeem_rate_2026_09",
-      "category": "coupon_metric",
-      "question": "2026 年 9 月卡券核销率是多少",
-      "gold_sql": "SELECT ROUND(SUM(coupon_used) / NULLIF(SUM(coupon_issued), 0), 4) FROM ads_coupon_day_metric WHERE dt >= '2026-09-01' AND dt < '2026-10-01'",
-      "expected": 1.1199
+      "case_id": "refund_completion_rate_2026_09",
+      "category": "after_sale_metric",
+      "question": "2026 年 9 月退款完成率是多少",
+      "gold_sql": "SELECT ROUND(SUM(approved_orders) * 1.0 / NULLIF(SUM(after_sale_orders), 0), 4) FROM ads_after_sale_day_metric WHERE dt >= '2026-09-01' AND dt < '2026-10-01'",
+      "expected": 0.7699
     },
     {
-      "case_id": "active_coupon_drivers_2026_09",
-      "category": "driver_metric",
-      "question": "2026 年 9 月有多少购卡司机",
-      "gold_sql": "SELECT COUNT(DISTINCT driver_id) FROM ads_driver_day_metric WHERE dt >= '2026-09-01' AND dt < '2026-10-01'",
-      "expected": 4426
+      "case_id": "active_buyers_2026_09",
+      "category": "buyer_metric",
+      "question": "2026 年 9 月有多少下单买家",
+      "gold_sql": "SELECT COUNT(DISTINCT buyer_id) FROM ads_buyer_day_metric WHERE dt >= '2026-09-01' AND dt < '2026-10-01'",
+      "expected": 2880
     },
     {
-      "case_id": "orders_city_fuzhou_2026_09",
+      "case_id": "orders_city_linyi_2026_09",
       "category": "city_dimension",
-      "question": "2026 年 9 月福州市的完单量是多少",
-      "gold_sql": "SELECT COALESCE(SUM(order_count), 0) FROM ads_city_day_metric WHERE dt >= '2026-09-01' AND dt < '2026-10-01' AND city_name = '福州市'",
-      "expected": 290731
+      "question": "2026 年 9 月临沂市的成交单量是多少",
+      "gold_sql": "SELECT COALESCE(SUM(order_count), 0) FROM ads_order_day_metric WHERE dt >= '2026-09-01' AND dt < '2026-10-01' AND city_name = '临沂市'",
+      "expected": 6682
     },
     {
       "case_id": "clarify_missing_month",
       "category": "clarify",
-      "question": "2026 年各城市的完单量是多少",
+      "question": "2026 年各城市的成交单量是多少",
       "expected": null,
       "expected_stage": "clarify"
     },
@@ -97,10 +97,146 @@
     {
       "case_id": "multi_turn_city_followup",
       "category": "multi_turn",
-      "question": "2026 年 9 月福州市的完单量是多少 → 那 10 月呢",
-      "turns": ["2026 年 9 月福州市的完单量是多少", "那 10 月呢"],
-      "gold_sql": "SELECT COALESCE(SUM(order_count), 0) FROM ads_city_day_metric WHERE dt >= '2026-10-01' AND dt < '2026-11-01' AND city_name = '福州市'",
-      "expected": 81392
+      "question": "2026 年 9 月临沂市的成交单量是多少 → 那 10 月呢",
+      "turns": [
+        "2026 年 9 月福州市的成交单量是多少",
+        "那 10 月呢"
+      ],
+      "gold_sql": "SELECT COALESCE(SUM(order_count), 0) FROM ads_order_day_metric WHERE dt >= '2026-10-01' AND dt < '2026-11-01' AND city_name = '临沂市'",
+      "expected": 1796
+    },
+    {
+      "case_id": "free_zone_freight_zero_2026_08_10",
+      "category": "freight_rule",
+      "question": "2026 年 8 月 1 日到 10 月 8 日包邮区（江浙沪）实物订单的运费收入是多少",
+      "gold_sql": "SELECT ROUND(COALESCE(SUM(freight_amount), 0), 2) FROM ads_goods_city_day WHERE dt >= '2026-08-01' AND dt < '2026-10-09' AND freight_zone = 'free'",
+      "expected": 0.0
+    },
+    {
+      "case_id": "free_zone_avg_freight_zero_2026_08_10",
+      "category": "freight_rule",
+      "question": "同期包邮区（江浙沪）实物订单的单均运费是多少",
+      "gold_sql": "SELECT ROUND(SUM(freight_amount) * 1.0 / NULLIF(SUM(order_cnt), 0), 2) FROM ads_goods_city_day WHERE dt >= '2026-08-01' AND dt < '2026-10-09' AND freight_zone = 'free'",
+      "expected": 0.0
+    },
+    {
+      "case_id": "remote_zone_freight_2026_08_10",
+      "category": "freight_rule",
+      "question": "同期偏远地区实物订单的运费收入是多少",
+      "gold_sql": "SELECT ROUND(COALESCE(SUM(freight_amount), 0), 2) FROM ads_goods_city_day WHERE dt >= '2026-08-01' AND dt < '2026-10-09' AND freight_zone = 'remote'",
+      "expected": 37720.0
+    },
+    {
+      "case_id": "remote_zone_avg_freight_2026_08_10",
+      "category": "freight_rule",
+      "question": "同期偏远地区实物订单的单均运费是多少",
+      "gold_sql": "SELECT ROUND(SUM(freight_amount) * 1.0 / NULLIF(SUM(order_cnt), 0), 2) FROM ads_goods_city_day WHERE dt >= '2026-08-01' AND dt < '2026-10-09' AND freight_zone = 'remote'",
+      "expected": 32.18
+    },
+    {
+      "case_id": "standard_zone_avg_freight_2026_08_10",
+      "category": "freight_rule",
+      "question": "同期其余地区（非包邮非偏远）实物订单的单均运费是多少",
+      "gold_sql": "SELECT ROUND(SUM(freight_amount) * 1.0 / NULLIF(SUM(order_cnt), 0), 2) FROM ads_goods_city_day WHERE dt >= '2026-08-01' AND dt < '2026-10-09' AND freight_zone = 'standard'",
+      "expected": 9.58
+    },
+    {
+      "case_id": "free_zone_goods_orders_2026_08_10",
+      "category": "freight_rule",
+      "question": "同期包邮区（江浙沪）实物订单量是多少",
+      "gold_sql": "SELECT COALESCE(SUM(order_cnt), 0) FROM ads_goods_city_day WHERE dt >= '2026-08-01' AND dt < '2026-10-09' AND freight_zone = 'free'",
+      "expected": 1645
+    },
+    {
+      "case_id": "goods_orders_2026_08_10",
+      "category": "goods_metric",
+      "question": "2026 年 8 月 1 日到 10 月 8 日实物订单量是多少",
+      "gold_sql": "SELECT COALESCE(SUM(order_cnt), 0) FROM ads_goods_city_day WHERE dt >= '2026-08-01' AND dt < '2026-10-09'",
+      "expected": 6601
+    },
+    {
+      "case_id": "goods_orders_sub_category_glass_water_2026_08_10",
+      "category": "sub_category_dimension",
+      "question": "同期玻璃水的实物订单量是多少",
+      "gold_sql": "SELECT COALESCE(SUM(order_cnt), 0) FROM ads_goods_city_day WHERE dt >= '2026-08-01' AND dt < '2026-10-09' AND sub_category = '玻璃水'",
+      "expected": 2504
+    },
+    {
+      "case_id": "goods_refund_rate_2026_08_10",
+      "category": "goods_metric",
+      "question": "同期实物商品退款率是多少",
+      "gold_sql": "SELECT ROUND(SUM(refund_orders) * 1.0 / NULLIF(SUM(order_cnt), 0), 4) FROM ads_goods_city_day WHERE dt >= '2026-08-01' AND dt < '2026-10-09'",
+      "expected": 0.076
+    },
+    {
+      "case_id": "category_gmv_physical_2026_08_10",
+      "category": "category_share",
+      "question": "同期实物商品品类的成交额是多少",
+      "gold_sql": "SELECT ROUND(COALESCE(SUM(gmv), 0), 2) FROM ads_mall_category_day WHERE dt >= '2026-08-01' AND dt < '2026-10-09' AND category = 'physical'",
+      "expected": 570659.2
+    },
+    {
+      "case_id": "category_gmv_share_physical_2026_08_10",
+      "category": "category_share",
+      "question": "同期实物商品GMV占商城GMV的比例是多少",
+      "gold_sql": "SELECT ROUND(SUM(gmv) * 1.0 / NULLIF(SUM(mall_gmv) / NULLIF(COUNT(DISTINCT category), 0), 0), 4) FROM ads_mall_category_day WHERE dt >= '2026-08-01' AND dt < '2026-10-09' AND category = 'physical'",
+      "expected": 0.2077
+    },
+    {
+      "case_id": "category_gmv_share_virtual_2026_08_10",
+      "category": "category_share",
+      "question": "同期虚拟权益卡GMV占商城GMV的比例是多少",
+      "gold_sql": "SELECT ROUND(SUM(gmv) * 1.0 / NULLIF(SUM(mall_gmv) / NULLIF(COUNT(DISTINCT category), 0), 0), 4) FROM ads_mall_category_day WHERE dt >= '2026-08-01' AND dt < '2026-10-09' AND category = 'virtual'",
+      "expected": 0.7923
+    },
+    {
+      "case_id": "card_apply_cnt_2026_08_10",
+      "category": "card_refund_rule",
+      "question": "同期权益卡退款申请量是多少",
+      "gold_sql": "SELECT COALESCE(SUM(apply_cnt), 0) FROM ads_card_refund_city_day WHERE dt >= '2026-08-01' AND dt < '2026-10-09'",
+      "expected": 4095
+    },
+    {
+      "case_id": "card_approved_cnt_2026_08_10",
+      "category": "card_refund_rule",
+      "question": "同期权益卡退款通过量是多少",
+      "gold_sql": "SELECT COALESCE(SUM(approved_cnt), 0) FROM ads_card_refund_city_day WHERE dt >= '2026-08-01' AND dt < '2026-10-09'",
+      "expected": 1781
+    },
+    {
+      "case_id": "card_approve_rate_2026_08_10",
+      "category": "card_refund_rule",
+      "question": "同期权益卡退款通过率是多少",
+      "gold_sql": "SELECT ROUND(SUM(approved_cnt) * 1.0 / NULLIF(SUM(apply_cnt), 0), 4) FROM ads_card_refund_city_day WHERE dt >= '2026-08-01' AND dt < '2026-10-09'",
+      "expected": 0.4349
+    },
+    {
+      "case_id": "card_redeem_reject_cnt_2026_08_10",
+      "category": "card_refund_rule",
+      "question": "同期权益卡核销后拒退量是多少",
+      "gold_sql": "SELECT COALESCE(SUM(rejected_redeem_cnt), 0) FROM ads_card_refund_city_day WHERE dt >= '2026-08-01' AND dt < '2026-10-09'",
+      "expected": 2314
+    },
+    {
+      "case_id": "card_redeem_reject_rate_2026_08_10",
+      "category": "card_refund_rule",
+      "question": "同期核销后拒退量占全部拒退量的比例是多少",
+      "gold_sql": "SELECT ROUND(SUM(rejected_redeem_cnt) * 1.0 / NULLIF(SUM(rejected_cnt), 0), 4) FROM ads_card_refund_city_day WHERE dt >= '2026-08-01' AND dt < '2026-10-09'",
+      "expected": 1.0
+    },
+    {
+      "case_id": "card_refund_amount_2026_08_10",
+      "category": "card_refund_rule",
+      "question": "同期权益卡退款金额是多少",
+      "gold_sql": "SELECT ROUND(COALESCE(SUM(refund_amount), 0), 2) FROM ads_card_refund_city_day WHERE dt >= '2026-08-01' AND dt < '2026-10-09'",
+      "expected": 64430.06
+    },
+    {
+      "case_id": "card_approve_rate_wenzhou_2026_08_10",
+      "category": "city_dimension",
+      "question": "同期温州市的权益卡退款通过率是多少",
+      "gold_sql": "SELECT ROUND(SUM(approved_cnt) * 1.0 / NULLIF(SUM(apply_cnt), 0), 4) FROM ads_card_refund_city_day WHERE dt >= '2026-08-01' AND dt < '2026-10-09' AND city_name = '温州市'",
+      "expected": 0.4085
     }
   ]
 }

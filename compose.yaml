@@ -14,8 +14,12 @@ services:
     build: .
     ports: ["127.0.0.1:18080:8080"]
     environment:
-      SILICONFLOW_API_KEY: ${SILICONFLOW_API_KEY:?请先设置 SILICONFLOW_API_KEY，或写入项目根目录的 .env}
-      # MySQL 主库由 ride-data-platform/docker-compose.mysql.yml 提供（宿主机 3306）
+      # 模型供应商可切换：优先读 LLM_*，未配置时沿用旧的 SILICONFLOW_API_KEY
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.siliconflow.cn}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-deepseek-ai/DeepSeek-V4.1-Flash}
+      SILICONFLOW_API_KEY: ${SILICONFLOW_API_KEY:-}
+      # MySQL 主库由 ecom-data-platform/docker-compose.mysql.yml 提供（宿主机 3306）
       RIDE_DB_HOST: ${RIDE_DB_HOST:-host.docker.internal}
       RIDE_DB_PORT: ${RIDE_DB_PORT:-3306}
       RIDE_DB_NAME: ${RIDE_DB_NAME:-ride_platform}

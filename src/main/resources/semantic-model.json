@@ -1,24 +1,33 @@
 {
   "models": {
-    "ads_city_day_metric": {
-      "description": "城市×品牌×日指标宽表，真实数据覆盖 2026-08-01 至 2026-10-08。dt日期，gmv司机侧成交额，order_count完成单数，cancelled_orders应答后取消单数（司机+乘客），avg_order_amount客单价，active_drivers完单司机人次，coupon_issued购卡人数，coupon_used核销人数。"
+    "ads_order_day_metric": {
+      "description": "城市×渠道×日订单宽表，真实数据覆盖 2026-08-01 至 2026-10-08。dt日期，city_name城市，channel下单渠道（APP/小程序/H5），order_count成交单数，gmv成交额，avg_order_amount客单价，refund_orders当日发起退款单数，refund_amount当日退款金额，active_buyers下单买家数。"
     },
-    "ads_driver_day_metric": {
-      "description": "司机×日卡券宽表，仅覆盖购卡司机。dt日期，driver_id司机，city_name城市，driver_level司机分层（源表司机等级为空，用近30天tsh分层代替），order_count核销订单数，gmv核销流水，coupon_cnt购卡笔数，buy_amount购卡金额，refund_amount退款金额，online_hours在线时长。"
+    "ads_after_sale_day_metric": {
+      "description": "售后原因×城市×日售后宽表。dt日期，city_name城市，after_sale_reason售后原因（质量问题/发货延迟/不想要了/少件漏发/空包裹），after_sale_orders售后单量，approved_orders审批通过量，refund_amount退款金额。"
     },
-    "ads_coupon_day_metric": {
-      "description": "券类型×城市×日宽表。dt日期，city_name城市，coupon_type券类型（单日卡/单日时段卡/多日卡/月卡/其他），coupon_issued购卡人数，coupon_used核销人数，redeem_orders核销订单数，sale_revenue售卡收入，subsidy补贴。"
+    "ads_buyer_day_metric": {
+      "description": "买家×日消费宽表，仅覆盖当天下过单的买家。dt日期，buyer_id买家，city_name城市，buyer_level买家分层（普通/银卡/金卡/黑卡，按近90天消费额分层），order_count下单笔数，pay_amount支付金额，refund_amount退款金额，after_sale_orders售后单量。"
+    },
+    "ads_goods_city_day": {
+      "description": "实物商品城市×品类×运费分区日宽表，真实数据覆盖 2026-08-01 至 2026-10-08。dt日期，brand品牌，city_name城市，category品类（physical实物），sub_category二级品类（毛巾/玻璃水/手机支架/机油），freight_zone运费分区（free=江浙沪包邮，运费恒为0；remote=新疆西藏青海内蒙古宁夏甘肃海南等偏远地区，首重18元+续重8元/kg；standard=其余地区，首重6元+续重2元/kg），order_cnt实物订单量，goods_amount商品金额，freight_amount运费金额，gmv含运费成交额，refund_orders退款单数，refund_amount退款金额，buyers买家数。"
+    },
+    "ads_mall_category_day": {
+      "description": "商城品类城市×日宽表，覆盖实物与虚拟权益两个品类，真实数据覆盖 2026-08-01 至 2026-10-08。dt日期，brand品牌，city_name城市，category品类（physical实物商品/virtual虚拟权益卡），order_cnt订单量，gmv品类成交额，freight_income运费收入（虚拟权益恒为0），refund_orders退款单数，refund_amount退款金额，buyers买家数，mall_gmv同城同日同品牌的商城总成交额（在physical与virtual两行上重复存储，与品类无关）。"
+    },
+    "ads_card_refund_city_day": {
+      "description": "权益卡（免佣卡/飞涨卡）退款城市×日宽表，真实数据覆盖 2026-08-01 至 2026-10-08。dt日期，brand品牌，city_name城市，apply_cnt退款申请量，approved_cnt通过量，rejected_cnt拒绝量，rejected_redeem_cnt因已核销而拒绝的量（权益卡核销后不可退款），apply_amount申请退款金额，refund_amount实际退款金额，approve_rate通过率，redeem_reject_rate核销后拒退占比。"
     }
   },
   "relationships": [],
   "metrics": {
     "gmv": {
       "name": "成交额",
-      "aliases": ["GMV", "流水", "销售额", "成交金额", "营收", "交易额", "总金额"],
-      "description": "完成订单实付金额之和，按订单日期归属；取消与退款订单不计入。",
+      "aliases": ["GMV", "流水", "销售额", "成交金额", "营收", "交易额", "总金额", "成交额"],
+      "description": "成交订单实付金额之和，按订单日期归属；未支付与全额退款订单不计入。",
       "dimensions": ["none", "day", "month", "city"],
-      "tables": ["ads_city_day_metric"],
-      "source": "ads_city_day_metric a",
+      "tables": ["ads_order_day_metric"],
+      "source": "ads_order_day_metric a",
       "timeColumn": "a.dt",
       "condition": "1 = 1",
       "expression": "ROUND(COALESCE(SUM(a.gmv), 0), 2)",
@@ -29,17 +38,17 @@
         "city": ""
       },
       "dimensionTables": {
-        "city": "ads_city_day_metric"
+        "city": "ads_order_day_metric"
       },
       "format": "money"
     },
     "order_count": {
       "name": "订单量",
-      "aliases": ["单量", "订单数", "多少单", "完成单量", "总订单数"],
-      "description": "完成订单数，按订单日期归属；取消与退款订单不计入。",
+      "aliases": ["单量", "订单数", "多少单", "成交单量", "总订单数"],
+      "description": "成交订单笔数，按订单日期归属；未支付订单不计入。",
       "dimensions": ["none", "day", "month", "city"],
-      "tables": ["ads_city_day_metric"],
-      "source": "ads_city_day_metric a",
+      "tables": ["ads_order_day_metric"],
+      "source": "ads_order_day_metric a",
       "timeColumn": "a.dt",
       "condition": "1 = 1",
       "expression": "COALESCE(SUM(a.order_count), 0)",
@@ -50,17 +59,17 @@
         "city": ""
       },
       "dimensionTables": {
-        "city": "ads_city_day_metric"
+        "city": "ads_order_day_metric"
       },
       "format": "count"
     },
     "avg_order_amount": {
       "name": "客单价",
-      "aliases": ["平均订单金额", "单均价", "每单收入", "平均金额"],
-      "description": "成交额除以完成单数，按订单日期归属；分母为 0 时返回空值。",
+      "aliases": ["平均订单金额", "单均价", "每单金额", "平均金额"],
+      "description": "成交额除以成交单数，按订单日期归属；分母为 0 时返回空值。",
       "dimensions": ["none", "day", "month", "city"],
-      "tables": ["ads_city_day_metric"],
-      "source": "ads_city_day_metric a",
+      "tables": ["ads_order_day_metric"],
+      "source": "ads_order_day_metric a",
       "timeColumn": "a.dt",
       "condition": "1 = 1",
       "expression": "ROUND(SUM(a.gmv) * 1.0 / NULLIF(SUM(a.order_count), 0), 2)",
@@ -71,20 +80,20 @@
         "city": ""
       },
       "dimensionTables": {
-        "city": "ads_city_day_metric"
+        "city": "ads_order_day_metric"
       },
       "format": "money"
     },
-    "cancel_rate": {
-      "name": "取消率",
-      "aliases": ["应答后取消率", "取消订单占比", "订单取消率"],
-      "description": "应答后司机取消量与乘客取消量之和，除以完单量与应答后取消量之和；按订单日期归属，不含未应答发单。",
+    "refund_rate": {
+      "name": "退款率",
+      "aliases": ["退款率", "退款单占比", "退款订单占比", "退款比例"],
+      "description": "当日发起退款单数除以成交单数；按订单日期归属，不按退款到账日期。",
       "dimensions": ["none", "day", "month", "city"],
-      "tables": ["ads_city_day_metric"],
-      "source": "ads_city_day_metric a",
+      "tables": ["ads_order_day_metric"],
+      "source": "ads_order_day_metric a",
       "timeColumn": "a.dt",
       "condition": "1 = 1",
-      "expression": "ROUND(SUM(a.cancelled_orders) * 1.0 / NULLIF(SUM(a.order_count) + SUM(a.cancelled_orders), 0), 4)",
+      "expression": "ROUND(SUM(a.refund_orders) * 1.0 / NULLIF(SUM(a.order_count), 0), 4)",
       "groups": {
         "city": "a.city_name"
       },
@@ -92,112 +101,417 @@
         "city": ""
       },
       "dimensionTables": {
-        "city": "ads_city_day_metric"
+        "city": "ads_order_day_metric"
       },
       "format": "percent"
     },
-    "coupon_issued": {
-      "name": "购卡人数",
-      "aliases": ["购卡人数", "发券量", "购卡量", "买卡人数"],
-      "description": "区间内购买卡券的人数，按商品维度求和；真实源表没有发券流水，用购卡人数近似。",
-      "dimensions": ["none", "day", "month", "coupon_type"],
-      "tables": ["ads_coupon_day_metric"],
-      "source": "ads_coupon_day_metric a",
+    "refund_orders": {
+      "name": "退款单量",
+      "aliases": ["退款单量", "退款单数", "退款笔数", "退款订单数", "退了多少单"],
+      "description": "当日发起退款申请的订单笔数，按订单日期归属；用条件聚合保留 0 值行。",
+      "dimensions": ["none", "day", "month", "city"],
+      "tables": ["ads_order_day_metric"],
+      "source": "ads_order_day_metric a",
       "timeColumn": "a.dt",
       "condition": "1 = 1",
-      "expression": "COALESCE(SUM(a.coupon_issued), 0)",
+      "expression": "COALESCE(SUM(a.refund_orders), 0)",
       "groups": {
-        "city": "a.city_name",
-        "coupon_type": "a.coupon_type"
-      },
-      "dimensionJoins": {},
-      "dimensionTables": {
-        "city": "ads_coupon_day_metric",
-        "coupon_type": "ads_coupon_day_metric"
-      },
-      "format": "count"
-    },
-    "coupon_used": {
-      "name": "核销人数",
-      "aliases": ["核销人数", "核销数", "用券人数", "已核销人数"],
-      "description": "区间内核销卡券的人数，按商品维度求和；跨天卡会导致核销人数大于购卡人数。",
-      "dimensions": ["none", "day", "month", "coupon_type"],
-      "tables": ["ads_coupon_day_metric"],
-      "source": "ads_coupon_day_metric a",
-      "timeColumn": "a.dt",
-      "condition": "1 = 1",
-      "expression": "COALESCE(SUM(a.coupon_used), 0)",
-      "groups": {
-        "city": "a.city_name",
-        "coupon_type": "a.coupon_type"
-      },
-      "dimensionJoins": {},
-      "dimensionTables": {
-        "city": "ads_coupon_day_metric",
-        "coupon_type": "ads_coupon_day_metric"
-      },
-      "format": "count"
-    },
-    "redemption_rate": {
-      "name": "核销率",
-      "aliases": ["券核销率", "卡券核销率"],
-      "description": "核销人数占购卡人数的比例（购卡口径）；没有发放/领取/结算流水，跨天卡会使结果大于 1。",
-      "dimensions": ["none", "day", "month", "coupon_type"],
-      "tables": ["ads_coupon_day_metric"],
-      "source": "ads_coupon_day_metric a",
-      "timeColumn": "a.dt",
-      "condition": "1 = 1",
-      "expression": "ROUND(SUM(a.coupon_used) * 1.0 / NULLIF(SUM(a.coupon_issued), 0), 4)",
-      "groups": {
-        "city": "a.city_name",
-        "coupon_type": "a.coupon_type"
-      },
-      "dimensionJoins": {},
-      "dimensionTables": {
-        "city": "ads_coupon_day_metric",
-        "coupon_type": "ads_coupon_day_metric"
-      },
-      "format": "percent"
-    },
-    "active_drivers": {
-      "name": "购卡司机数",
-      "aliases": ["购卡司机", "活跃司机", "司机数", "买卡司机"],
-      "description": "区间内购买过卡券的去重司机数；真实数据只覆盖购卡司机，不能代表全量在线或接单司机。",
-      "dimensions": ["none", "day", "month", "city", "driver_level"],
-      "tables": ["ads_driver_day_metric"],
-      "source": "ads_driver_day_metric a",
-      "timeColumn": "a.dt",
-      "condition": "1 = 1",
-      "expression": "COUNT(DISTINCT a.driver_id)",
-      "groups": {
-        "city": "a.city_name",
-        "driver_level": "a.driver_level"
+        "city": "a.city_name"
       },
       "dimensionJoins": {
         "city": ""
       },
       "dimensionTables": {
-        "city": "ads_driver_day_metric",
-        "driver_level": "ads_driver_day_metric"
+        "city": "ads_order_day_metric"
       },
       "format": "count"
+    },
+    "after_sale_orders": {
+      "name": "售后单量",
+      "aliases": ["售后单量", "售后单数", "售后笔数", "多少售后单"],
+      "description": "按售后原因归集的售后单量，按申请日期归属。",
+      "dimensions": ["none", "day", "month", "city", "after_sale_reason"],
+      "tables": ["ads_after_sale_day_metric"],
+      "source": "ads_after_sale_day_metric a",
+      "timeColumn": "a.dt",
+      "condition": "1 = 1",
+      "expression": "COALESCE(SUM(a.after_sale_orders), 0)",
+      "groups": {
+        "city": "a.city_name",
+        "after_sale_reason": "a.after_sale_reason"
+      },
+      "dimensionJoins": {},
+      "dimensionTables": {
+        "city": "ads_after_sale_day_metric",
+        "after_sale_reason": "ads_after_sale_day_metric"
+      },
+      "format": "count"
+    },
+    "refund_amount": {
+      "name": "退款金额",
+      "aliases": ["退款金额", "退款额", "退款总额", "退了多少钱"],
+      "description": "按售后原因归集的退款金额，按申请日期归属；含处理中的售后单。",
+      "dimensions": ["none", "day", "month", "city", "after_sale_reason"],
+      "tables": ["ads_after_sale_day_metric"],
+      "source": "ads_after_sale_day_metric a",
+      "timeColumn": "a.dt",
+      "condition": "1 = 1",
+      "expression": "ROUND(COALESCE(SUM(a.refund_amount), 0), 2)",
+      "groups": {
+        "city": "a.city_name",
+        "after_sale_reason": "a.after_sale_reason"
+      },
+      "dimensionJoins": {},
+      "dimensionTables": {
+        "city": "ads_after_sale_day_metric",
+        "after_sale_reason": "ads_after_sale_day_metric"
+      },
+      "format": "money"
+    },
+    "refund_completion_rate": {
+      "name": "退款完成率",
+      "aliases": ["退款完成率", "售后通过率", "审批通过率"],
+      "description": "审批通过的售后单量除以售后单量，按申请日期归属。",
+      "dimensions": ["none", "day", "month", "city", "after_sale_reason"],
+      "tables": ["ads_after_sale_day_metric"],
+      "source": "ads_after_sale_day_metric a",
+      "timeColumn": "a.dt",
+      "condition": "1 = 1",
+      "expression": "ROUND(SUM(a.approved_orders) * 1.0 / NULLIF(SUM(a.after_sale_orders), 0), 4)",
+      "groups": {
+        "city": "a.city_name",
+        "after_sale_reason": "a.after_sale_reason"
+      },
+      "dimensionJoins": {},
+      "dimensionTables": {
+        "city": "ads_after_sale_day_metric",
+        "after_sale_reason": "ads_after_sale_day_metric"
+      },
+      "format": "percent"
+    },
+    "active_buyers": {
+      "name": "下单买家数",
+      "aliases": ["下单买家", "活跃买家", "买家数", "成交买家"],
+      "description": "区间内下过单的去重买家数；只覆盖有成交的买家，不代表全站注册用户。",
+      "dimensions": ["none", "day", "month", "city", "buyer_level"],
+      "tables": ["ads_buyer_day_metric"],
+      "source": "ads_buyer_day_metric a",
+      "timeColumn": "a.dt",
+      "condition": "1 = 1",
+      "expression": "COUNT(DISTINCT a.buyer_id)",
+      "groups": {
+        "city": "a.city_name",
+        "buyer_level": "a.buyer_level"
+      },
+      "dimensionJoins": {
+        "city": ""
+      },
+      "dimensionTables": {
+        "city": "ads_buyer_day_metric",
+        "buyer_level": "ads_buyer_day_metric"
+      },
+      "format": "count"
+    },
+    "category_gmv": {
+      "name": "品类GMV",
+      "aliases": ["品类GMV", "分类GMV", "品类成交额", "品类销售额", "实物GMV", "虚拟权益GMV", "权益卡GMV"],
+      "description": "商城某个品类的成交额之和（含运费），按订单日期归属；品类只有 physical（实物商品）与 virtual（虚拟权益卡）两种，按 category 分组取各自金额。",
+      "dimensions": ["none", "day", "month", "city", "category"],
+      "tables": ["ads_mall_category_day"],
+      "source": "ads_mall_category_day a",
+      "timeColumn": "a.dt",
+      "condition": "1 = 1",
+      "expression": "ROUND(COALESCE(SUM(a.gmv), 0), 2)",
+      "groups": {
+        "city": "a.city_name",
+        "category": "a.category"
+      },
+      "dimensionJoins": {
+        "city": ""
+      },
+      "dimensionTables": {
+        "city": "ads_mall_category_day",
+        "category": "ads_mall_category_day"
+      },
+      "format": "money"
+    },
+    "category_gmv_share": {
+      "name": "品类GMV占比",
+      "aliases": ["品类GMV占比", "GMV占比", "品类占比", "品类成交占比", "实物GMV占比", "虚拟权益GMV占比"],
+      "description": "品类成交额除以商城总成交额，按订单日期归属。mall_gmv 在同一城市同一天的 physical/virtual 两行上重复存储，分母按品类数去重；只看单个品类占比时必须按 category 分组或指定品类，否则返回全部品类合计占比（100%）。",
+      "dimensions": ["none", "day", "month", "city", "category"],
+      "tables": ["ads_mall_category_day"],
+      "source": "ads_mall_category_day a",
+      "timeColumn": "a.dt",
+      "condition": "1 = 1",
+      "expression": "ROUND(SUM(a.gmv) * 1.0 / NULLIF(SUM(a.mall_gmv) / NULLIF(COUNT(DISTINCT a.category), 0), 0), 4)",
+      "groups": {
+        "city": "a.city_name",
+        "category": "a.category"
+      },
+      "dimensionJoins": {
+        "city": ""
+      },
+      "dimensionTables": {
+        "city": "ads_mall_category_day",
+        "category": "ads_mall_category_day"
+      },
+      "format": "percent"
+    },
+    "goods_order_cnt": {
+      "name": "实物订单量",
+      "aliases": ["实物订单量", "实物单量", "实物订单数", "商品订单量", "实物成交单量"],
+      "description": "实物商品成交订单笔数，按订单日期归属；不包含虚拟权益卡订单。",
+      "dimensions": ["none", "day", "month", "city", "category", "sub_category", "freight_zone"],
+      "tables": ["ads_goods_city_day"],
+      "source": "ads_goods_city_day a",
+      "timeColumn": "a.dt",
+      "condition": "1 = 1",
+      "expression": "COALESCE(SUM(a.order_cnt), 0)",
+      "groups": {
+        "city": "a.city_name",
+        "category": "a.category",
+        "sub_category": "a.sub_category",
+        "freight_zone": "a.freight_zone"
+      },
+      "dimensionJoins": {
+        "city": ""
+      },
+      "dimensionTables": {
+        "city": "ads_goods_city_day",
+        "category": "ads_goods_city_day",
+        "sub_category": "ads_goods_city_day",
+        "freight_zone": "ads_goods_city_day"
+      },
+      "format": "count"
+    },
+    "freight_income": {
+      "name": "运费收入",
+      "aliases": ["运费收入", "运费", "运费金额", "运费合计", "收到多少运费"],
+      "description": "实物订单运费金额之和，按订单日期归属；江浙沪包邮区（freight_zone=free）恒为 0，偏远地区（remote）首重18元、续重8元/kg，其余地区（standard）首重6元、续重2元/kg，因此非包邮区运费必须大于 0。",
+      "dimensions": ["none", "day", "month", "city", "category", "sub_category", "freight_zone"],
+      "tables": ["ads_goods_city_day"],
+      "source": "ads_goods_city_day a",
+      "timeColumn": "a.dt",
+      "condition": "1 = 1",
+      "expression": "ROUND(COALESCE(SUM(a.freight_amount), 0), 2)",
+      "groups": {
+        "city": "a.city_name",
+        "category": "a.category",
+        "sub_category": "a.sub_category",
+        "freight_zone": "a.freight_zone"
+      },
+      "dimensionJoins": {
+        "city": ""
+      },
+      "dimensionTables": {
+        "city": "ads_goods_city_day",
+        "category": "ads_goods_city_day",
+        "sub_category": "ads_goods_city_day",
+        "freight_zone": "ads_goods_city_day"
+      },
+      "format": "money"
+    },
+    "avg_freight": {
+      "name": "单均运费",
+      "aliases": ["单均运费", "平均运费", "每单运费", "运费均值"],
+      "description": "运费金额除以实物订单量，按订单日期归属；包邮区为 0，偏远地区通常高于其余地区。",
+      "dimensions": ["none", "day", "month", "city", "category", "sub_category", "freight_zone"],
+      "tables": ["ads_goods_city_day"],
+      "source": "ads_goods_city_day a",
+      "timeColumn": "a.dt",
+      "condition": "1 = 1",
+      "expression": "ROUND(SUM(a.freight_amount) * 1.0 / NULLIF(SUM(a.order_cnt), 0), 2)",
+      "groups": {
+        "city": "a.city_name",
+        "category": "a.category",
+        "sub_category": "a.sub_category",
+        "freight_zone": "a.freight_zone"
+      },
+      "dimensionJoins": {
+        "city": ""
+      },
+      "dimensionTables": {
+        "city": "ads_goods_city_day",
+        "category": "ads_goods_city_day",
+        "sub_category": "ads_goods_city_day",
+        "freight_zone": "ads_goods_city_day"
+      },
+      "format": "money"
+    },
+    "goods_refund_rate": {
+      "name": "实物退款率",
+      "aliases": ["实物退款率", "商品退款率", "实物退款占比", "实物订单退款率"],
+      "description": "实物订单退款单数除以实物订单量，按订单日期归属；只统计实物商品，不含虚拟权益卡。",
+      "dimensions": ["none", "day", "month", "city", "category", "sub_category", "freight_zone"],
+      "tables": ["ads_goods_city_day"],
+      "source": "ads_goods_city_day a",
+      "timeColumn": "a.dt",
+      "condition": "1 = 1",
+      "expression": "ROUND(SUM(a.refund_orders) * 1.0 / NULLIF(SUM(a.order_cnt), 0), 4)",
+      "groups": {
+        "city": "a.city_name",
+        "category": "a.category",
+        "sub_category": "a.sub_category",
+        "freight_zone": "a.freight_zone"
+      },
+      "dimensionJoins": {
+        "city": ""
+      },
+      "dimensionTables": {
+        "city": "ads_goods_city_day",
+        "category": "ads_goods_city_day",
+        "sub_category": "ads_goods_city_day",
+        "freight_zone": "ads_goods_city_day"
+      },
+      "format": "percent"
+    },
+    "card_apply_cnt": {
+      "name": "权益卡退款申请量",
+      "aliases": ["权益卡退款申请量", "权益卡退款申请数", "权益卡申请退款单数", "卡片退款申请量"],
+      "description": "免佣卡/飞涨卡等权益卡的退款申请笔数，按申请日期归属；已核销的申请也会被记录，但不会通过。",
+      "dimensions": ["none", "day", "month", "city"],
+      "tables": ["ads_card_refund_city_day"],
+      "source": "ads_card_refund_city_day a",
+      "timeColumn": "a.dt",
+      "condition": "1 = 1",
+      "expression": "COALESCE(SUM(a.apply_cnt), 0)",
+      "groups": {
+        "city": "a.city_name"
+      },
+      "dimensionJoins": {
+        "city": ""
+      },
+      "dimensionTables": {
+        "city": "ads_card_refund_city_day"
+      },
+      "format": "count"
+    },
+    "card_approved_cnt": {
+      "name": "权益卡退款通过量",
+      "aliases": ["权益卡退款通过量", "权益卡通过量", "权益卡退款通过数", "卡片退款通过量"],
+      "description": "审批通过并实际退款的权益卡申请笔数，按申请日期归属；已核销的申请一律不通过。",
+      "dimensions": ["none", "day", "month", "city"],
+      "tables": ["ads_card_refund_city_day"],
+      "source": "ads_card_refund_city_day a",
+      "timeColumn": "a.dt",
+      "condition": "1 = 1",
+      "expression": "COALESCE(SUM(a.approved_cnt), 0)",
+      "groups": {
+        "city": "a.city_name"
+      },
+      "dimensionJoins": {
+        "city": ""
+      },
+      "dimensionTables": {
+        "city": "ads_card_refund_city_day"
+      },
+      "format": "count"
+    },
+    "card_refund_amount": {
+      "name": "权益卡退款金额",
+      "aliases": ["权益卡退款金额", "权益卡退款额", "权益卡实际退款金额", "卡片退款金额"],
+      "description": "权益卡退款申请实际产生的退款金额，按申请日期归属；不含被拒绝（含核销后拒退）的申请金额。",
+      "dimensions": ["none", "day", "month", "city"],
+      "tables": ["ads_card_refund_city_day"],
+      "source": "ads_card_refund_city_day a",
+      "timeColumn": "a.dt",
+      "condition": "1 = 1",
+      "expression": "ROUND(COALESCE(SUM(a.refund_amount), 0), 2)",
+      "groups": {
+        "city": "a.city_name"
+      },
+      "dimensionJoins": {
+        "city": ""
+      },
+      "dimensionTables": {
+        "city": "ads_card_refund_city_day"
+      },
+      "format": "money"
+    },
+    "card_approve_rate": {
+      "name": "权益卡退款通过率",
+      "aliases": ["权益卡退款通过率", "权益卡通过率", "卡片退款通过率", "权益卡审批通过率"],
+      "description": "通过的权益卡退款申请量除以申请量，按申请日期归属；已核销的申请被拒，会拉低该通过率。",
+      "dimensions": ["none", "day", "month", "city"],
+      "tables": ["ads_card_refund_city_day"],
+      "source": "ads_card_refund_city_day a",
+      "timeColumn": "a.dt",
+      "condition": "1 = 1",
+      "expression": "ROUND(SUM(a.approved_cnt) * 1.0 / NULLIF(SUM(a.apply_cnt), 0), 4)",
+      "groups": {
+        "city": "a.city_name"
+      },
+      "dimensionJoins": {
+        "city": ""
+      },
+      "dimensionTables": {
+        "city": "ads_card_refund_city_day"
+      },
+      "format": "percent"
+    },
+    "card_redeem_reject_cnt": {
+      "name": "核销后拒退量",
+      "aliases": ["核销后拒退量", "核销后拒退单数", "已核销拒退量", "核销后拒绝退款量"],
+      "description": "因权益卡已核销而被拒绝的退款申请笔数，按申请日期归属；业务规则是核销后不可退款，因此拒退量应等于核销后拒退量。",
+      "dimensions": ["none", "day", "month", "city"],
+      "tables": ["ads_card_refund_city_day"],
+      "source": "ads_card_refund_city_day a",
+      "timeColumn": "a.dt",
+      "condition": "1 = 1",
+      "expression": "COALESCE(SUM(a.rejected_redeem_cnt), 0)",
+      "groups": {
+        "city": "a.city_name"
+      },
+      "dimensionJoins": {
+        "city": ""
+      },
+      "dimensionTables": {
+        "city": "ads_card_refund_city_day"
+      },
+      "format": "count"
+    },
+    "card_redeem_reject_rate": {
+      "name": "核销后拒退占比",
+      "aliases": ["核销后拒退占比", "核销后拒退率", "拒退中核销占比", "已核销拒退率"],
+      "description": "核销后拒退量除以全部拒退量，按申请日期归属；该值接近 1 说明拒退几乎都发生在已核销的卡上。",
+      "dimensions": ["none", "day", "month", "city"],
+      "tables": ["ads_card_refund_city_day"],
+      "source": "ads_card_refund_city_day a",
+      "timeColumn": "a.dt",
+      "condition": "1 = 1",
+      "expression": "ROUND(SUM(a.rejected_redeem_cnt) * 1.0 / NULLIF(SUM(a.rejected_cnt), 0), 4)",
+      "groups": {
+        "city": "a.city_name"
+      },
+      "dimensionJoins": {
+        "city": ""
+      },
+      "dimensionTables": {
+        "city": "ads_card_refund_city_day"
+      },
+      "format": "percent"
     }
   },
   "ambiguousTerms": {
-    "核销率": "真实数据只有购卡口径：核销人数 / 购卡人数；没有发放、领取或结算流水。",
-    "单量": "默认指已完成订单，不含取消与退款。",
-    "订单量": "默认指已完成订单，不含取消与退款。",
-    "销售额": "默认指已完成订单金额，取消与退款不计入。",
-    "GMV": "默认指已完成订单金额，取消与退款不计入。",
-    "取消率": "默认指应答后取消：司机取消 + 乘客取消，分母为完单量 + 应答后取消量；不含未应答发单。",
-    "活跃": "本系统只提供购卡司机数；不提供全量在线司机或接单司机。"
+    "退款率": "有两套口径：订单退款率=退款单量/成交单量（refund_rate），售后通过率=审批通过量/售后单量（refund_completion_rate）；用户没说明时先确认。",
+    "售后率": "口径不确定：可能指退款率、售后单量占比或退款完成率；必须先确认。",
+    "单量": "默认指成交订单，不含未支付订单。",
+    "订单量": "默认指成交订单，不含未支付订单。",
+    "销售额": "默认指成交订单金额，未支付与全额退款不计入。",
+    "GMV": "默认指成交订单金额，未支付与全额退款不计入。",
+    "退款金额": "默认指售后单申请金额，按申请日期归属，含处理中的售后单。",
+    "活跃": "本系统只提供下单买家数；不提供全站注册用户数或访问用户数。"
   },
   "dimensionDefinitions": {
     "none": "不分组，整个区间返回一个数",
     "day": "按自然日分组",
     "month": "按自然月分组",
     "city": "按城市分组或筛选（使用城市名）",
-    "coupon_type": "按卡券类型分组（仅卡券类指标支持）",
-    "driver_level": "按司机近30天tsh分层分组（仅购卡司机指标支持）"
+    "after_sale_reason": "按售后原因分组（仅售后类指标支持）",
+    "buyer_level": "按买家近90天消费额分层分组（仅下单买家数支持）",
+    "category": "按品类分组：mall 宽表取 physical（实物）/virtual（虚拟权益卡），goods 宽表只有 physical",
+    "sub_category": "按实物二级品类分组（毛巾/玻璃水/手机支架/机油，仅实物类指标支持）",
+    "freight_zone": "按运费分区分组：free（江浙沪包邮，运费恒为0）/remote（偏远地区首重18元+续重8元每kg）/standard（其余地区首重6元+续重2元每kg）"
   }
 }

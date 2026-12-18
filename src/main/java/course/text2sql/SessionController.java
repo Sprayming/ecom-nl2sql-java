@@ -38,11 +38,12 @@ public class SessionController {
         choices.put("gmv", "成交额");
         choices.put("order_count", "订单量");
         choices.put("avg_order_amount", "客单价");
-        choices.put("cancel_rate", "取消率");
-        choices.put("active_drivers", "购卡司机数");
-        choices.put("coupon_issued", "购卡人数");
-        choices.put("coupon_used", "核销人数");
-        choices.put("redemption_rate", "核销率");
+        choices.put("refund_rate", "退款率");
+        choices.put("refund_orders", "退款单量");
+        choices.put("after_sale_orders", "售后单量");
+        choices.put("refund_amount", "退款金额");
+        choices.put("refund_completion_rate", "退款完成率");
+        choices.put("active_buyers", "下单买家数");
         choices.put("other", "都不是，重新描述");
         return choices;
     }

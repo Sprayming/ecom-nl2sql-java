@@ -1,4 +1,4 @@
-"""ride-nl2sql-java 的真实端到端评测。
+"""ecom-nl2sql-java 的真实端到端评测。
 
 与 `run_eval.py`（gold_only）的区别：
 - gold_only 只执行题目自带的标准 SQL，衡量的是「题库是否健康」，不经过模型；
@@ -15,8 +15,8 @@
 - semantic_accuracy：在可执行子集上的命中率（分母为 done 的题目）
 - gold_pass_rate：标准 SQL 在当前数据上是否仍与基准值一致，用于识别数据漂移
 
-用法（在 ride-nl2sql-java 目录下）：
-    ../ride-data-platform/.venv/bin/python eval/nl2sql/run_e2e_eval.py \
+用法（在 ecom-nl2sql-java 目录下）：
+    ../ecom-data-platform/.venv/bin/python eval/nl2sql/run_e2e_eval.py \
         --base-url http://127.0.0.1:8080 \
         --json-out eval/nl2sql/reports/latest_e2e.json
 
@@ -264,7 +264,7 @@ def main() -> int:
         _request(args.base_url, "/health", None, min(args.timeout, 10))
     except Exception as exc:
         print(f"[e2e] 无法连接被测服务 {args.base_url}：{exc}", file=sys.stderr)
-        print("[e2e] 请先启动 ride-nl2sql-java 并配置 SILICONFLOW_API_KEY", file=sys.stderr)
+        print("[e2e] 请先启动 ecom-nl2sql-java 并配置 SILICONFLOW_API_KEY", file=sys.stderr)
         return 2
 
     gold_pass_rate = None

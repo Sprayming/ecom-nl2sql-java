@@ -39,9 +39,13 @@ public class AiConfiguration {
     }
     @Bean
     public ChatModel chatModel() {
-        var api = OpenAiApi.builder().baseUrl("https://api.siliconflow.cn")
-                .apiKey(System.getenv("SILICONFLOW_API_KEY")).build();
-        var options = OpenAiChatOptions.builder().model("deepseek-ai/DeepSeek-V4.1-Flash")
+        // 模型平台通过环境变量注入，默认仍是硅基流动，便于切换供应商（TokenPlus / DeepSeek 等）。
+        var baseUrl = System.getenv().getOrDefault("LLM_BASE_URL", "https://api.siliconflow.cn");
+        var apiKey = System.getenv().getOrDefault("LLM_API_KEY",
+                System.getenv().getOrDefault("SILICONFLOW_API_KEY", ""));
+        var model = System.getenv().getOrDefault("LLM_MODEL", "deepseek-ai/DeepSeek-V4.1-Flash");
+        var api = OpenAiApi.builder().baseUrl(baseUrl).apiKey(apiKey).build();
+        var options = OpenAiChatOptions.builder().model(model)
                 .temperature(0.0).maxTokens(1800).extraBody(Map.of("enable_thinking", false))
                 .internalToolExecutionEnabled(false).build();
         return OpenAiChatModel.builder().openAiApi(api).defaultOptions(options)

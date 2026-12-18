@@ -1,10 +1,10 @@
-"""ride-nl2sql-java 的 NL2SQL 评测入口（gold_only 模式）。
+"""ecom-nl2sql-java 的 NL2SQL 评测入口（gold_only 模式）。
 
 与 Python 版评测不同，这里的 gold SQL 直接校验 Java 语义模型依赖的 MySQL 宽表，
 不依赖 LLM key，CI 可跑。产物字段与 evalgate 的 ride_nl2sql 适配器保持一致。
 
-用法（在 ride-nl2sql-java 目录下）：
-    ../ride-data-platform/.venv/bin/python eval/nl2sql/run_eval.py \
+用法（在 ecom-nl2sql-java 目录下）：
+    ../ecom-data-platform/.venv/bin/python eval/nl2sql/run_eval.py \
         --seed 42 --json-out eval/nl2sql/reports/latest.json
 
 execution_accuracy 需要驱动 Java 会话接口与 LLM，本脚本暂不产出，统一写 null；
