@@ -124,21 +124,21 @@
       "category": "freight_rule",
       "question": "同期偏远地区实物订单的运费收入是多少",
       "gold_sql": "SELECT ROUND(COALESCE(SUM(freight_amount), 0), 2) FROM ads_goods_city_day WHERE dt >= '2026-08-01' AND dt < '2026-10-09' AND freight_zone = 'remote'",
-      "expected": 37720.0
+      "expected": 30648.0
     },
     {
       "case_id": "remote_zone_avg_freight_2026_08_10",
       "category": "freight_rule",
       "question": "同期偏远地区实物订单的单均运费是多少",
       "gold_sql": "SELECT ROUND(SUM(freight_amount) * 1.0 / NULLIF(SUM(order_cnt), 0), 2) FROM ads_goods_city_day WHERE dt >= '2026-08-01' AND dt < '2026-10-09' AND freight_zone = 'remote'",
-      "expected": 32.18
+      "expected": 26.15
     },
     {
       "case_id": "standard_zone_avg_freight_2026_08_10",
       "category": "freight_rule",
       "question": "同期其余地区（非包邮非偏远）实物订单的单均运费是多少",
       "gold_sql": "SELECT ROUND(SUM(freight_amount) * 1.0 / NULLIF(SUM(order_cnt), 0), 2) FROM ads_goods_city_day WHERE dt >= '2026-08-01' AND dt < '2026-10-09' AND freight_zone = 'standard'",
-      "expected": 9.58
+      "expected": 7.98
     },
     {
       "case_id": "free_zone_goods_orders_2026_08_10",
@@ -159,7 +159,7 @@
       "category": "sub_category_dimension",
       "question": "同期玻璃水的实物订单量是多少",
       "gold_sql": "SELECT COALESCE(SUM(order_cnt), 0) FROM ads_goods_city_day WHERE dt >= '2026-08-01' AND dt < '2026-10-09' AND sub_category = '玻璃水'",
-      "expected": 2504
+      "expected": 345
     },
     {
       "case_id": "goods_refund_rate_2026_08_10",
@@ -173,21 +173,21 @@
       "category": "category_share",
       "question": "同期实物商品品类的成交额是多少",
       "gold_sql": "SELECT ROUND(COALESCE(SUM(gmv), 0), 2) FROM ads_mall_category_day WHERE dt >= '2026-08-01' AND dt < '2026-10-09' AND category = 'physical'",
-      "expected": 570659.2
+      "expected": 712604.7
     },
     {
       "case_id": "category_gmv_share_physical_2026_08_10",
       "category": "category_share",
       "question": "同期实物商品GMV占商城GMV的比例是多少",
       "gold_sql": "SELECT ROUND(SUM(gmv) * 1.0 / NULLIF(SUM(mall_gmv) / NULLIF(COUNT(DISTINCT category), 0), 0), 4) FROM ads_mall_category_day WHERE dt >= '2026-08-01' AND dt < '2026-10-09' AND category = 'physical'",
-      "expected": 0.2077
+      "expected": 0.2466
     },
     {
       "case_id": "category_gmv_share_virtual_2026_08_10",
       "category": "category_share",
       "question": "同期虚拟权益卡GMV占商城GMV的比例是多少",
       "gold_sql": "SELECT ROUND(SUM(gmv) * 1.0 / NULLIF(SUM(mall_gmv) / NULLIF(COUNT(DISTINCT category), 0), 0), 4) FROM ads_mall_category_day WHERE dt >= '2026-08-01' AND dt < '2026-10-09' AND category = 'virtual'",
-      "expected": 0.7923
+      "expected": 0.7534
     },
     {
       "case_id": "card_apply_cnt_2026_08_10",

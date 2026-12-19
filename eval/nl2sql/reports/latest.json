@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-19T02:22:15.941039+00:00",
+  "generated_at": "2026-12-19T04:01:49.033398+00:00",
   "mode": "gold_only",
   "dataset": {
     "name": "ecommerce_nl2sql",
     "version": "v5",
-    "sha256": "f345d955e231c38467bb01c49f9cca6a3040d70a4cf5052352a8cb1fcf6c669d",
+    "sha256": "f2698eac4891c9786a76052e5a7a74ba9f6b0631a199e3b657a181ca9dd4b534",
     "cases": 33,
     "executed": 31,
     "skipped": 2
@@ -204,8 +204,8 @@
       "passed": true,
       "skipped": false,
       "pred_sql": null,
-      "actual": 37720.0,
-      "expected": 37720.0,
+      "actual": 30648.0,
+      "expected": 30648.0,
       "error": null
     },
     {
@@ -215,8 +215,8 @@
       "passed": true,
       "skipped": false,
       "pred_sql": null,
-      "actual": 32.18,
-      "expected": 32.18,
+      "actual": 26.15,
+      "expected": 26.15,
       "error": null
     },
     {
@@ -226,8 +226,8 @@
       "passed": true,
       "skipped": false,
       "pred_sql": null,
-      "actual": 9.58,
-      "expected": 9.58,
+      "actual": 7.98,
+      "expected": 7.98,
       "error": null
     },
     {
@@ -259,8 +259,8 @@
       "passed": true,
       "skipped": false,
       "pred_sql": null,
-      "actual": 2504.0,
-      "expected": 2504,
+      "actual": 345.0,
+      "expected": 345,
       "error": null
     },
     {
@@ -281,8 +281,8 @@
       "passed": true,
       "skipped": false,
       "pred_sql": null,
-      "actual": 570659.2,
-      "expected": 570659.2,
+      "actual": 712604.7,
+      "expected": 712604.7,
       "error": null
     },
     {
@@ -292,8 +292,8 @@
       "passed": true,
       "skipped": false,
       "pred_sql": null,
-      "actual": 0.2077,
-      "expected": 0.2077,
+      "actual": 0.2466,
+      "expected": 0.2466,
       "error": null
     },
     {
@@ -303,8 +303,8 @@
       "passed": true,
       "skipped": false,
       "pred_sql": null,
-      "actual": 0.7923,
-      "expected": 0.7923,
+      "actual": 0.7534,
+      "expected": 0.7534,
       "error": null
     },
     {

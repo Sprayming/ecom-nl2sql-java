@@ -34,22 +34,22 @@ class DatabaseLessonTest {
     @Test void freeZoneFreightIsZeroAndRemoteZoneIsNot() throws Exception {
         Map<String, Double> freight = byDimension("freight_income", "freight_zone");
         assertEquals(0.0, freight.get("free"), 1e-9, "江浙沪包邮区运费必须恒为 0");
-        assertEquals(37720.0, freight.get("remote"), 1e-6);
-        assertEquals(36260.0, freight.get("standard"), 1e-6);
+        assertEquals(30648.0, freight.get("remote"), 1e-6);
+        assertEquals(30208.0, freight.get("standard"), 1e-6);
         assertTrue(freight.get("remote") > 0 && freight.get("standard") > 0, "非包邮区运费必须大于 0");
         Map<String, Double> avg = byDimension("avg_freight", "freight_zone");
         assertEquals(0.0, avg.get("free"), 1e-9);
-        assertEquals(32.18, avg.get("remote"), 1e-9, "偏远地区首重 18 元，单均运费应高于其余地区");
-        assertEquals(9.58, avg.get("standard"), 1e-9);
+        assertEquals(26.15, avg.get("remote"), 1e-9, "偏远地区首重 18 元，单均运费应高于其余地区");
+        assertEquals(7.98, avg.get("standard"), 1e-9);
         assertTrue(avg.get("remote") > avg.get("standard"));
     }
     @Test void categoryGmvShareSplitsMallGmv() throws Exception {
         Map<String, Double> share = byDimension("category_gmv_share", "category");
-        assertEquals(0.2077, share.get("physical"), 1e-9);
-        assertEquals(0.7923, share.get("virtual"), 1e-9);
+        assertEquals(0.2466, share.get("physical"), 1e-9);
+        assertEquals(0.7534, share.get("virtual"), 1e-9);
         assertEquals(1.0, share.get("physical") + share.get("virtual"), 1e-9, "两个品类的 GMV 占比之和应为 100%");
         Map<String, Double> gmv = byDimension("category_gmv", "category");
-        assertEquals(570659.2, gmv.get("physical"), 1e-6);
+        assertEquals(712604.7, gmv.get("physical"), 1e-6);
         assertEquals(2177366.69, gmv.get("virtual"), 1e-6);
     }
     @Test void redeemedCardsCannotBeRefunded() throws Exception {
@@ -84,7 +84,7 @@ class DatabaseLessonTest {
                 new Plan("goods_refund_rate", "2026-08-01", "2026-10-09", List.of(), null, null, false)));
         assertEquals(0.076, ((Number) refundRate.get(0).get(0)).doubleValue(), 1e-9);
         Map<String, Double> bySub = byDimension("goods_order_cnt", "sub_category");
-        assertEquals(2504.0, bySub.get("玻璃水"), 1e-9);
-        assertEquals(4, bySub.size());
+        assertEquals(345.0, bySub.get("玻璃水"), 1e-9);
+        assertEquals(95, bySub.size());
     }
 }

@@ -10,7 +10,7 @@
       "description": "买家×日消费宽表，仅覆盖当天下过单的买家。dt日期，buyer_id买家，city_name城市，buyer_level买家分层（普通/银卡/金卡/黑卡，按近90天消费额分层），order_count下单笔数，pay_amount支付金额，refund_amount退款金额，after_sale_orders售后单量。"
     },
     "ads_goods_city_day": {
-      "description": "实物商品城市×品类×运费分区日宽表，真实数据覆盖 2026-08-01 至 2026-10-08。dt日期，brand品牌，city_name城市，category品类（physical实物），sub_category二级品类（毛巾/玻璃水/手机支架/机油），freight_zone运费分区（free=江浙沪包邮，运费恒为0；remote=新疆西藏青海内蒙古宁夏甘肃海南等偏远地区，首重18元+续重8元/kg；standard=其余地区，首重6元+续重2元/kg），order_cnt实物订单量，goods_amount商品金额，freight_amount运费金额，gmv含运费成交额，refund_orders退款单数，refund_amount退款金额，buyers买家数。"
+      "description": "实物商品城市×品类×运费分区日宽表，真实数据覆盖 2026-08-01 至 2026-10-08。dt日期，brand品牌，city_name城市，category品类（physical实物），sub_category二级品类（103 个实物 SKU 归入 95 个二级品类，覆盖清洁养护、车内用品、电子电器、安全应急、轮胎轮毂、维修保养六类汽车周边），freight_zone运费分区（free=江浙沪包邮，运费恒为0；remote=新疆西藏青海内蒙古宁夏甘肃海南等偏远地区，首重18元+续重8元/kg；standard=其余地区，首重6元+续重2元/kg），order_cnt实物订单量，goods_amount商品金额，freight_amount运费金额，gmv含运费成交额，refund_orders退款单数，refund_amount退款金额，buyers买家数。"
     },
     "ads_mall_category_day": {
       "description": "商城品类城市×日宽表，覆盖实物与虚拟权益两个品类，真实数据覆盖 2026-08-01 至 2026-10-08。dt日期，brand品牌，city_name城市，category品类（physical实物商品/virtual虚拟权益卡），order_cnt订单量，gmv品类成交额，freight_income运费收入（虚拟权益恒为0），refund_orders退款单数，refund_amount退款金额，buyers买家数，mall_gmv同城同日同品牌的商城总成交额（在physical与virtual两行上重复存储，与品类无关）。"
@@ -511,7 +511,7 @@
     "after_sale_reason": "按售后原因分组（仅售后类指标支持）",
     "buyer_level": "按买家近90天消费额分层分组（仅下单买家数支持）",
     "category": "按品类分组：mall 宽表取 physical（实物）/virtual（虚拟权益卡），goods 宽表只有 physical",
-    "sub_category": "按实物二级品类分组（毛巾/玻璃水/手机支架/机油，仅实物类指标支持）",
+    "sub_category": "按实物二级品类分组（103 个实物 SKU 归入 95 个二级品类，覆盖清洁养护、车内用品、电子电器、安全应急、轮胎轮毂、维修保养六类汽车周边，如玻璃水/机油/手机支架；仅实物类指标支持）",
     "freight_zone": "按运费分区分组：free（江浙沪包邮，运费恒为0）/remote（偏远地区首重18元+续重8元每kg）/standard（其余地区首重6元+续重2元每kg）"
   }
 }
