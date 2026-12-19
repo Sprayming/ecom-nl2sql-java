@@ -88,7 +88,28 @@ mvn spring-boot:run
     --seed 42 --json-out eval/nl2sql/reports/latest.json
 ```
 
-`run_eval.py` 是 `gold_only` 模式：只执行题库自带的标准 SQL，校验语义模型依赖的 MySQL 宽表，不需要模型 Key，可在 CI 跑。产物字段与跨项目评测门禁（EvalGate）的 NL2SQL 适配器对齐。
+`run_eval.py` 是 `gold_only` 模式：只执行题库自带的标准 SQL，校验语义模型依赖的 MySQL 宽表，不需要模型 Key，可在 CI 跑。产物字段与跨项目评测门禁（EvalGate）的 NL2SQL 适配器对齐。题库里 `clarify_*` / `reject_*` 这类 plan 级用例没有 `gold_sql`，该模式会标记为 skipped，不计入通过率分母。
+
+题库前 14 条电商用例依赖 `ads_order_day_metric`、`ads_after_sale_day_metric`、`ads_buyer_day_metric` 三张历史演示表，MySQL 里没有时需要先从 SQLite 副本导入一次：
+
+```bash
+# 从 data/ecommerce_ops.db 把三张历史演示表导入 ecom_platform（一次性环境准备）
+python3 - <<'PY'
+import sqlite3, pymysql
+lite = sqlite3.connect("data/ecommerce_ops.db")
+conn = pymysql.connect(host="127.0.0.1", user="root", password="", database="ecom_platform", charset="utf8mb4")
+cur = conn.cursor()
+for table in ("ads_order_day_metric", "ads_after_sale_day_metric", "ads_buyer_day_metric"):
+    ddl = lite.execute("select sql from sqlite_master where name=?", (table,)).fetchone()[0]
+    ddl = (ddl.replace("REAL", "DOUBLE").replace("INTEGER", "INT").replace("TEXT", "VARCHAR(64)")
+              .replace("CREATE TABLE", "CREATE TABLE IF NOT EXISTS") + " ENGINE=InnoDB DEFAULT CHARSET=utf8mb4")
+    cur.execute(f"DROP TABLE IF EXISTS {table}"); cur.execute(ddl)
+    rows = lite.execute(f"SELECT * FROM {table}").fetchall()
+    cols = [d[0] for d in lite.execute(f"SELECT * FROM {table} LIMIT 1").description]
+    cur.executemany(f"INSERT INTO {table} ({','.join(cols)}) VALUES ({','.join(['%s']*len(cols))})", rows)
+conn.commit(); print("imported")
+PY
+```
 
 `run_e2e_eval.py` 走真实链路，需要模型 Key 和服务已启动。
 

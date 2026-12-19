@@ -62,6 +62,20 @@ def main() -> int:
     cases = []
     with _connect() as conn:
         for case in dataset["cases"]:
+            # clarify / 拒写这类用例校验的是 plan 阶段行为，没有 gold_sql，gold_only 模式跳过
+            if not case.get("gold_sql"):
+                cases.append({
+                    "case_id": case["case_id"],
+                    "category": case.get("category"),
+                    "question": case.get("question"),
+                    "passed": False,
+                    "skipped": True,
+                    "pred_sql": None,
+                    "actual": None,
+                    "expected": case.get("expected"),
+                    "error": None,
+                })
+                continue
             error = None
             actual = None
             try:
@@ -77,13 +91,15 @@ def main() -> int:
                 "category": case.get("category"),
                 "question": case.get("question"),
                 "passed": passed,
+                "skipped": False,
                 "pred_sql": None,
                 "actual": None if actual is None else float(actual),
                 "expected": case.get("expected"),
                 "error": error,
             })
 
-    passed_cnt = sum(1 for item in cases if item["passed"])
+    executed = [item for item in cases if not item.get("skipped")]
+    passed_cnt = sum(1 for item in executed if item["passed"])
     report = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "mode": "gold_only",
@@ -92,11 +108,13 @@ def main() -> int:
             "version": dataset.get("version", "unknown"),
             "sha256": sha256,
             "cases": len(cases),
+            "executed": len(executed),
+            "skipped": len(cases) - len(executed),
         },
         "model": None,
         "config": {"seed": args.seed, "database": os.getenv("RIDE_DB_NAME", "ecom_platform")},
         "metrics": {
-            "gold_pass_rate": passed_cnt / len(cases) if cases else 0.0,
+            "gold_pass_rate": passed_cnt / len(executed) if executed else 0.0,
             "execution_accuracy": None,
             "semantic_accuracy": None,
             "semantic_coverage": None,
@@ -108,12 +126,14 @@ def main() -> int:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"gold_pass_rate={report['metrics']['gold_pass_rate']:.4f} "
-          f"({passed_cnt}/{len(cases)}) -> {out}")
+          f"({passed_cnt}/{len(executed)}，跳过 {len(cases) - len(executed)} 条非取数用例) -> {out}")
     for item in cases:
-        if not item["passed"]:
+        if item.get("skipped"):
+            print(f"  SKIP {item['case_id']}: 无 gold_sql，属 plan 级用例，gold_only 模式不校验")
+        elif not item["passed"]:
             print(f"  FAIL {item['case_id']}: actual={item['actual']} "
                   f"expected={item['expected']} error={item['error']}")
-    return 0 if passed_cnt == len(cases) else 1
+    return 0 if passed_cnt == len(executed) else 1
 
 
 if __name__ == "__main__":
