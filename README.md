@@ -77,7 +77,7 @@ mvn spring-boot:run
 | 变量 | 默认值 | 说明 |
 |---|---|---|
 | `RIDE_DB_HOST` / `RIDE_DB_PORT` | `127.0.0.1` / `3306` | MySQL 地址 |
-| `RIDE_DB_NAME` | `ride_platform` | 库名 |
+| `RIDE_DB_NAME` | `ecom_platform` | 库名 |
 | `RIDE_DB_USER` / `RIDE_DB_PASSWORD` | `nl2sql_ro` | 只读账号 |
 | `APP_REDIS_URL` | `redis://127.0.0.1:6379` | 留空则退回本地 checkpoint |
 
@@ -88,11 +88,11 @@ mvn spring-boot:run
     --seed 42 --json-out eval/nl2sql/reports/latest.json
 ```
 
-`run_eval.py` 是 `gold_only` 模式：只执行题库自带的标准 SQL，校验语义模型依赖的 MySQL 宽表，不需要模型 Key，可在 CI 跑。产物字段与跨项目评测门禁（EvalGate）的 `ride_nl2sql` 适配器对齐。
+`run_eval.py` 是 `gold_only` 模式：只执行题库自带的标准 SQL，校验语义模型依赖的 MySQL 宽表，不需要模型 Key，可在 CI 跑。产物字段与跨项目评测门禁（EvalGate）的 NL2SQL 适配器对齐。
 
 `run_e2e_eval.py` 走真实链路，需要模型 Key 和服务已启动。
 
-单测默认连本地 SQLite 副本 `data/ecommerce_ops.db`（不入 git），新增/变更 ADS 宽表后先执行 `python3 eval/nl2sql/sync_sqlite.py` 从 `ride_platform` 同步三张规则宽表，再跑 `mvn test`。
+单测默认连本地 SQLite 副本 `data/ecom_platform.db`（不入 git），新增/变更 ADS 宽表后先执行 `python3 eval/nl2sql/sync_sqlite.py` 从 `ecom_platform` 同步三张规则宽表，再跑 `mvn test`。
 
 ## 目录
 

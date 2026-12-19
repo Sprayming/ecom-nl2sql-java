@@ -340,7 +340,7 @@ def main() -> int:
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "mode": "end_to_end",
         "dataset": {
-            "name": dataset.get("name", "ride_nl2sql"),
+            "name": dataset.get("name", "ecommerce_nl2sql"),
             "version": dataset.get("version", "unknown"),
             "sha256": sha256,
             "cases": total,

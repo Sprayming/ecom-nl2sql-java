@@ -1,7 +1,7 @@
 """ecom-nl2sql-java 的 NL2SQL 评测入口（gold_only 模式）。
 
 与 Python 版评测不同，这里的 gold SQL 直接校验 Java 语义模型依赖的 MySQL 宽表，
-不依赖 LLM key，CI 可跑。产物字段与 evalgate 的 ride_nl2sql 适配器保持一致。
+不依赖 LLM key，CI 可跑。产物字段与 evalgate 的 NL2SQL 适配器保持一致。
 
 用法（在 ecom-nl2sql-java 目录下）：
     ../ecom-data-platform/.venv/bin/python eval/nl2sql/run_eval.py \
@@ -32,7 +32,7 @@ def _connect():
         port=int(os.getenv("RIDE_DB_PORT", "3306")),
         user=os.getenv("RIDE_DB_USER", "nl2sql_ro"),
         password=os.getenv("RIDE_DB_PASSWORD", "nl2sql_ro123"),
-        database=os.getenv("RIDE_DB_NAME", "ride_platform"),
+        database=os.getenv("RIDE_DB_NAME", "ecom_platform"),
         charset="utf8mb4",
     )
 
@@ -88,13 +88,13 @@ def main() -> int:
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "mode": "gold_only",
         "dataset": {
-            "name": dataset.get("name", "ride_nl2sql"),
+            "name": dataset.get("name", "ecommerce_nl2sql"),
             "version": dataset.get("version", "unknown"),
             "sha256": sha256,
             "cases": len(cases),
         },
         "model": None,
-        "config": {"seed": args.seed, "database": os.getenv("RIDE_DB_NAME", "ride_platform")},
+        "config": {"seed": args.seed, "database": os.getenv("RIDE_DB_NAME", "ecom_platform")},
         "metrics": {
             "gold_pass_rate": passed_cnt / len(cases) if cases else 0.0,
             "execution_accuracy": None,

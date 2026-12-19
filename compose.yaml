@@ -1,10 +1,10 @@
-name: ride-nl2sql
+name: ecom-nl2sql
 
 services:
   redis:
     image: redis:7.4-alpine
     command: ["redis-server", "--appendonly", "yes"]
-    volumes: ["redisdata:/data"]
+    volumes: ["ecom-redisdata:/data"]
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 3s
@@ -22,7 +22,7 @@ services:
       # MySQL 主库由 ecom-data-platform/docker-compose.mysql.yml 提供（宿主机 3306）
       RIDE_DB_HOST: ${RIDE_DB_HOST:-host.docker.internal}
       RIDE_DB_PORT: ${RIDE_DB_PORT:-3306}
-      RIDE_DB_NAME: ${RIDE_DB_NAME:-ride_platform}
+      RIDE_DB_NAME: ${RIDE_DB_NAME:-ecom_platform}
       RIDE_DB_USER: ${RIDE_DB_USER:-nl2sql_ro}
       RIDE_DB_PASSWORD: ${RIDE_DB_PASSWORD:-nl2sql_ro123}
       APP_REDIS_URL: redis://redis:6379
@@ -30,4 +30,4 @@ services:
       redis: {condition: service_healthy}
 
 volumes:
-  redisdata:
+  ecom-redisdata:

@@ -1,7 +1,7 @@
 {
-  "name": "ride_nl2sql",
+  "name": "ecommerce_nl2sql",
   "version": "v5",
-  "description": "ecom-nl2sql-java 的 gold SQL 评测集。早期 case 沿用电商订单售后口径（gold 直接跑在中台 MySQL 的订单/售后/买家三张 ADS 宽表上）；v5 新增实物运费与权益卡退款两条规则用例，gold 全部按 ride_platform 库 ads_goods_city_day / ads_mall_category_day / ads_card_refund_city_day 真实数据重算，数据覆盖 2026-08-01 至 2026-10-08，故区间统一写作 dt >= '2026-08-01' AND dt < '2026-10-09'。",
+  "description": "ecom-nl2sql-java 的 gold SQL 评测集。早期 case 沿用电商订单售后口径（gold 直接跑在中台 MySQL 的订单/售后/买家三张 ADS 宽表上）；v5 新增实物运费与权益卡退款两条规则用例，gold 全部按 ecom_platform 库 ads_goods_city_day / ads_mall_category_day / ads_card_refund_city_day 真实数据重算，数据覆盖 2026-08-01 至 2026-10-08，故区间统一写作 dt >= '2026-08-01' AND dt < '2026-10-09'。",
   "cases": [
     {
       "case_id": "gmv_2026_09",

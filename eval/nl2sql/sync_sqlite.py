@@ -1,4 +1,4 @@
-"""把 MySQL ride_platform 的三张规则宽表同步到本地 SQLite 副本 data/ecommerce_ops.db。
+"""把 MySQL ecom_platform 的三张规则宽表同步到本地 SQLite 副本 data/ecom_platform.db。
 
 单测（DatabaseLessonTest / WorkflowTest）默认连本地 SQLite 副本离线跑，
 所以新增 ads_goods_city_day / ads_mall_category_day / ads_card_refund_city_day 后
@@ -17,7 +17,7 @@ from pathlib import Path
 import pymysql
 
 ROOT = Path(__file__).resolve().parents[2]
-DB_PATH = ROOT / "data" / "ecommerce_ops.db"
+DB_PATH = ROOT / "data" / "ecom_platform.db"
 
 TABLES = {
     "ads_goods_city_day": (
@@ -91,7 +91,7 @@ def main() -> int:
         port=int(os.getenv("RIDE_DB_PORT", "3306")),
         user=os.getenv("RIDE_DB_USER", "nl2sql_ro"),
         password=os.getenv("RIDE_DB_PASSWORD", "nl2sql_ro123"),
-        database=os.getenv("RIDE_DB_NAME", "ride_platform"),
+        database=os.getenv("RIDE_DB_NAME", "ecom_platform"),
         charset="utf8mb4",
     )
     sqlite = sqlite3.connect(DB_PATH)

@@ -11,7 +11,7 @@ import static course.text2sql.Types.*;
 
 class DatabaseLessonTest {
     private static ReadOnlyQueryExecutor executor() {
-        String path = System.getProperty("nl2sql.db", "data/ecommerce_ops.db");
+        String path = System.getProperty("nl2sql.db", "data/ecom_platform.db");
         return new ReadOnlyQueryExecutor(new DriverManagerDataSource("jdbc:sqlite:" + path));
     }
     /** 按第一个维度列把「维度值, 指标值」结果摊平成 Map，便于断言分组结果。 */

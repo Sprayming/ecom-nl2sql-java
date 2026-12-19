@@ -15,7 +15,7 @@ import static course.text2sql.Types.*;
 /** 教学模拟验证流程，与真实模型得分分开。 */
 class WorkflowTest {
     static String databaseUrl() {
-        return "jdbc:sqlite:" + System.getProperty("nl2sql.db", "data/ecommerce_ops.db");
+        return "jdbc:sqlite:" + System.getProperty("nl2sql.db", "data/ecom_platform.db");
     }
     @Test void choicesCheckpointAndConcurrentConfirmation(@TempDir Path folder) throws Exception {
         var saver = SaverConfig.builder().register(FileSystemSaver.builder().targetFolder(folder).build()).build();
