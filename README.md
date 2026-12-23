@@ -4,6 +4,12 @@
 
 与 [ecom-nl2sql-python](../ecom-nl2sql-python) 是同一套语义层约定的两份实现——Python 版侧重 LangGraph 与多 Agent 编排，这一版侧重 **Spring AI + Redisson 会话 checkpoint**，可以对照阅读同一份契约在两种技术栈下怎么落地。
 
+## 界面预览
+
+<img src="docs/screenshots/ui.png" width="820">
+
+先选指标、维度与日期区间，再由模型产出受控计划；右侧出确认卡，用户点头之后才编译执行 SQL。
+
 ## 核心约束
 
 **模型不写 SQL。** 模型只从语义模型里挑指标、维度和日期范围，输出一份受控计划；指标与维度是否存在、分组维度是否超过两个、日期是否在 1–366 天内，全部由 `QueryRules` 校验。校验通过后由 `SemanticSqlCompiler` 编译成参数化 SQL，强制 LIMIT，用户确认才执行。
